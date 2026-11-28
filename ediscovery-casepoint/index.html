@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>eDiscovery (Casepoint) | QA Experience Summary</title>
+    <meta name="description" content="A short summary of my QA experience on a Casepoint eDiscovery software product: data collection, viewer, review and analytics, and production modules, my roles and how I worked.">
+    <!-- Same stylesheet as the portfolio home page, so both pages share one look -->
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        /* Only what this page needs on top of the shared portfolio style */
+        .two { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+        .chip.red { background: #fdecea; color: #b3261e; }
+        .tagline-row { margin-bottom: 8px; }
+        code { background: var(--soft); padding: 1px 6px; border-radius: 4px; font-size: 0.9em; }
+
+        .callout { background: var(--soft); border-left: 4px solid var(--blue); padding: 14px 18px; border-radius: 6px; margin: 14px 0; }
+        .callout.warn { background: #fff6e0; border-left-color: #d89b00; }
+
+        .steps { counter-reset: s; list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+        .steps li { counter-increment: s; background: var(--card); border-radius: 10px; padding: 16px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.09); font-size: 0.93rem; margin: 0; }
+        .steps li::before {
+            content: counter(s);
+            display: flex; align-items: center; justify-content: center;
+            width: 28px; height: 28px; margin-bottom: 8px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--blue), var(--cyan));
+            color: #fff; font-weight: bold; font-size: 0.9rem;
+        }
+
+        .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0; }
+        .node { background: var(--card); border: 2px solid var(--blue); border-radius: 8px; padding: 7px 14px; font-size: 0.9rem; font-weight: 600; }
+        .node.end { border-color: #b3261e; color: #b3261e; }
+        .arr { color: var(--blue); font-weight: bold; }
+
+        .table-wrap { overflow-x: auto; border-radius: 10px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.09); }
+        table { border-collapse: collapse; width: 100%; background: var(--card); font-size: 0.95rem; }
+        th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+        th { background: var(--soft); color: #1b6fc2; }
+        tr:last-child td { border-bottom: none; }
+    </style>
+</head>
+<body>
+
+<nav class="menu" aria-label="Page sections">
+    <ul>
+        <li><a href="../index.html">&larr; Portfolio</a></li>
+        <li><a href="#basics">The basics</a></li>
+        <li><a href="#how">How I worked</a></li>
+        <li><a href="#modules">Modules I handled</a></li>
+        <li><a href="#qa">My responsibilities</a></li>
+        <li><a href="#tbc">To be confirmed</a></li>
+    </ul>
+</nav>
+
+<header class="hero">
+    <h1>eDiscovery software (Casepoint)</h1>
+    <p class="role">QA Experience Summary</p>
+    <p class="tagline">QA work on an eDiscovery software product, first as a Senior Software Tester and then as an Associate Team Lead, covering data collection, the viewer, review and analytics, and production.</p>
+    <div class="chips" style="justify-content:center; margin-top:16px;">
+        <span class="chip">eDiscovery</span>
+        <span class="chip">Scrum</span>
+        <span class="chip">TFS</span>
+        <span class="chip">2018 &ndash; 2021</span>
+    </div>
+    <div class="hero-links">
+        <a class="btn solid" href="#modules">Modules I handled</a>
+        <a class="btn" href="../index.html">Back to portfolio</a>
+    </div>
+</header>
+
+<div class="stats">
+    <div class="stat"><b>3+</b><span>Years on the product</span></div>
+    <div class="stat"><b>4</b><span>Modules handled</span></div>
+    <div class="stat"><b>2</b><span>Roles held</span></div>
+    <div class="stat"><b>9</b><span>Testers led</span></div>
+</div>
+
+<section id="basics">
+    <h2>The basics: eDiscovery and my roles</h2>
+    <p>eDiscovery is the process of finding, reviewing and delivering electronic information for legal matters.</p>
+    <div class="two">
+        <div class="card">
+            <h3>Senior Software Tester</h3>
+            <p>July 2018 to May 2021. I analysed requirements in backlog refinement, identified the test scenarios for each sprint, created and executed test cases, reported defects with clear steps to reproduce, and ran <b>production regression testing</b> for each release.</p>
+        </div>
+        <div class="card">
+            <h3>Associate Team Lead</h3>
+            <p>May 2021 to the end of 2021. I led a <b>team of 9 testers</b>: test case creation and execution, sprint and QA meetings, regression testing and reporting risks to stakeholders. I also coached team members and improved the testing process.</p>
+        </div>
+    </div>
+</section>
+
+<section id="how">
+    <h2>How I worked</h2>
+    <p>A sprint followed the same path from requirement to release.</p>
+    <ol class="steps">
+        <li><b>Understand</b> the requirements in backlog refinement and identify the test scenarios for the sprint.</li>
+        <li><b>Design and execute</b> test cases in TFS to confirm the software works as expected and meets the requirements.</li>
+        <li><b>Report</b> defects to the development team in TFS, with clear steps to reproduce the issue.</li>
+        <li><b>Communicate</b> in the Scrum meetings and within the team, including quality risks and progress.</li>
+        <li><b>Regress</b> in production for each release, as part of production regression testing.</li>
+    </ol>
+    <div class="flow" role="img" aria-label="Collect data, then review and analyse, then produce">
+        <span class="node">Data collection</span><span class="arr">&rarr;</span>
+        <span class="node">Review and analytics</span><span class="arr">&rarr;</span>
+        <span class="node">Production</span>
+    </div>
+    <div class="callout">The flow above is the <b>general order of an eDiscovery matter</b>: data is collected, reviewed and analysed in the viewer, and the selected documents are produced.</div>
+</section>
+
+<section id="modules">
+    <h2>Modules I handled</h2>
+    <div class="grid">
+
+        <div class="card"><div class="tagline-row"><span class="chip">Module</span></div><h3>Data collection</h3>
+            <p>Bringing electronic data from its sources into the platform for a matter, so that it is ready for the later stages.</p></div>
+
+        <div class="card"><div class="tagline-row"><span class="chip">Module</span></div><h3>Viewer</h3>
+            <p>The place where a document is opened and read, with its content and details, during review.</p></div>
+
+        <div class="card"><div class="tagline-row"><span class="chip">Module</span></div><h3>Review and analytics</h3>
+            <p>Reviewers work through the documents of a matter, and analytics help to find, group and prioritise them.</p></div>
+
+        <div class="card"><div class="tagline-row"><span class="chip green">Module</span></div><h3>Production</h3>
+            <p>Preparing the selected documents as a production set and delivering them at the end of the matter.</p></div>
+
+    </div>
+</section>
+
+<section id="qa">
+    <h2>My responsibilities</h2>
+    <div class="table-wrap">
+        <table>
+            <tr><th style="width:30%">Area</th><th>What I did</th></tr>
+            <tr><td>Manual testing</td><td>Created and executed test cases for the features of the modules above, checking that the software works as expected and meets the requirements.</td></tr>
+            <tr><td>Defect management</td><td>Reported defects to the development team in TFS with clear steps to reproduce.</td></tr>
+            <tr><td>Release testing</td><td>Production regression testing for each release.</td></tr>
+            <tr><td>Agile / Scrum</td><td>Backlog refinement, sprint and QA meetings, and communication of progress and risks within the team and to stakeholders.</td></tr>
+            <tr><td>Team lead</td><td>Led a team of 9 testers, coached team members and improved the testing process.</td></tr>
+        </table>
+    </div>
+</section>
+
+<section id="tbc">
+    <h2>To be confirmed</h2>
+    <div class="callout warn"><b>To be confirmed:</b> the product-specific features I tested in each module, the number of test cases, and any automation work. The module descriptions above use general eDiscovery terms.</div>
+</section>
+
+<footer>
+    <p>&copy; 2026 Dharmesh Katariya | QA Portfolio &nbsp;|&nbsp; <a href="../index.html" style="color:#fff">Back to portfolio</a></p>
+</footer>
+
+</body>
+</html>
