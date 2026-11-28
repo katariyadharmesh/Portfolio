@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bs one Workplace | QA Project Summary</title>
+<meta name="description" content="A short QA project summary of bs one Workplace, a SharePoint Online / Microsoft 365 product: overview pages, workspace creation, key modules, templates and customer variants.">
+<style>
+  :root {
+    --blue: #1e90ff;
+    --cyan: #00bcd4;
+    --ink: #2b3440;
+    --muted: #5d6b79;
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --line: #dbe3ec;
+    --soft: #eaf4ff;
+    --warn: #fff6e0;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; }
+  a { color: var(--blue); }
+
+  header.hero { background: linear-gradient(135deg, var(--blue), var(--cyan)); color: #fff; padding: 44px 20px 36px; text-align: center; }
+  header.hero h1 { margin: 0 0 6px; font-size: clamp(1.6rem, 4vw, 2.3rem); }
+  header.hero p { margin: 0 auto; max-width: 720px; opacity: .95; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 16px; }
+  .badge { background: rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.55); padding: 4px 12px; border-radius: 999px; font-size: .85rem; }
+
+  nav.toc { position: sticky; top: 0; z-index: 5; background: #fff; border-bottom: 1px solid var(--line); box-shadow: 0 2px 6px rgba(0,0,0,.05); }
+  nav.toc ul { list-style: none; margin: 0 auto; padding: 8px 16px; max-width: 1000px; display: flex; flex-wrap: wrap; gap: 4px 18px; justify-content: center; }
+  nav.toc a { text-decoration: none; font-size: .9rem; color: var(--muted); padding: 4px 2px; border-bottom: 2px solid transparent; }
+  nav.toc a:hover, nav.toc a:focus-visible { color: var(--blue); border-bottom-color: var(--blue); outline: none; }
+
+  main { max-width: 1000px; margin: 0 auto; padding: 8px 18px 40px; }
+  section { padding: 26px 0 6px; scroll-margin-top: 52px; }
+  h2 { color: var(--blue); margin: 0 0 14px; font-size: 1.45rem; }
+  h3 { margin: 0 0 6px; font-size: 1.05rem; color: #1b6fc2; }
+  p { margin: 0 0 10px; }
+  ul { margin: 6px 0 0; padding-left: 20px; }
+  li { margin-bottom: 4px; }
+
+  .card { background: var(--card); border-radius: 8px; padding: 18px 20px; box-shadow: 0 2px 8px rgba(0,0,0,.09); }
+  .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
+  .tag { display: inline-block; font-size: .72rem; font-weight: bold; padding: 2px 8px; border-radius: 999px; background: var(--soft); color: #1b6fc2; margin-bottom: 8px; }
+  .tag.cp { background: #e6f7f0; color: #17794f; }
+  .tag.cs { background: #fdecea; color: #b3261e; }
+
+  .two { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .callout { background: var(--soft); border-left: 4px solid var(--blue); padding: 12px 16px; border-radius: 4px; margin: 12px 0; }
+  .callout.warn { background: var(--warn); border-left-color: #d89b00; }
+
+  .steps { counter-reset: s; list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+  .steps li { counter-increment: s; position: relative; background: var(--card); border-radius: 8px; padding: 14px 14px 12px 14px; box-shadow: 0 2px 8px rgba(0,0,0,.09); font-size: .92rem; margin: 0; }
+  .steps li::before { content: counter(s); display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: linear-gradient(135deg, var(--blue), var(--cyan)); color: #fff; font-weight: bold; font-size: .85rem; margin-bottom: 6px; }
+
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0; }
+  .node { background: var(--card); border: 2px solid var(--blue); border-radius: 6px; padding: 6px 12px; font-size: .9rem; font-weight: bold; }
+  .node.end { border-color: #b3261e; color: #b3261e; }
+  .arr { color: var(--blue); font-weight: bold; }
+
+  table { border-collapse: collapse; width: 100%; background: var(--card); border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.09); font-size: .93rem; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--soft); color: #1b6fc2; }
+  tr:last-child td { border-bottom: none; }
+
+  .back { display: inline-block; margin: 0 0 6px; font-size: .9rem; }
+  footer { text-align: center; padding: 16px; background: var(--blue); color: #fff; font-size: .9rem; }
+  footer a { color: #fff; }
+
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  @media (max-width: 560px) { nav.toc ul { justify-content: flex-start; overflow-x: auto; flex-wrap: nowrap; } nav.toc a { white-space: nowrap; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>bs one Workplace</h1>
+  <p>QA project summary: a SharePoint Online / Microsoft 365 product for collaboration within an organisation, on projects and with customers.</p>
+  <div class="badges">
+    <span class="badge">SharePoint Online</span>
+    <span class="badge">Microsoft 365</span>
+    <span class="badge">30 modules</span>
+    <span class="badge">Generic + customer variants</span>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Page sections">
+  <ul>
+    <li><a href="#basics">The basics</a></li>
+    <li><a href="#overview">Overview pages</a></li>
+    <li><a href="#creation">Site creation</a></li>
+    <li><a href="#modules">Key modules</a></li>
+    <li><a href="#variants">Templates &amp; variants</a></li>
+    <li><a href="#qa">QA scope</a></li>
+  </ul>
+</nav>
+
+<main>
+
+  <a class="back" href="../index.html">&larr; Back to portfolio</a>
+
+  <section id="basics">
+    <h2>The basics: Workplace and Workspace</h2>
+    <p>Two terms are used all the time in testing, and they must never be mixed up.</p>
+    <div class="two">
+      <div class="card">
+        <h3>Workplace</h3>
+        <p>The <b>product</b> and its main SharePoint <b>Overview Site</b>. It is the central site from which users reach workspaces and product-wide features.</p>
+      </div>
+      <div class="card">
+        <h3>Workspace</h3>
+        <p>An <b>individual SharePoint site</b> created from the Workplace, based on a <b>Workspace Template</b>. It is used for customer or project collaboration.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="overview">
+    <h2>Overview pages</h2>
+    <div class="grid">
+      <div class="card"><h3>Workplace Overview (home)</h3>
+        <p>Four tabs: <b>Favorites</b> (default), <b>My</b>, <b>Projects</b> (project workspaces only) and <b>All</b>, plus a search box. The <b>Actions</b> menu offers New Workspace, Invite External User and Add Task Template.</p></div>
+      <div class="card"><h3>Workspace Overview</h3>
+        <p>The homepage of a workspace. Left navigation: Home, Tasks (with Kanban), Documents, Notebook, Emails, Meetings, Search, Contracts, Recycle bin. A Customer Project adds <b>Project Management</b>. Web parts show the team and the customer's other projects.</p></div>
+      <div class="card"><h3>Tasks Overview</h3>
+        <p><b>My Tasks</b> and <b>All Tasks</b> pages gather tasks from every workspace the user can access, with search and filters.</p></div>
+      <div class="card"><h3>Email Overview</h3>
+        <p>A read-only grid of imported emails with search, filter and preview. It exists per workspace and globally.</p></div>
+      <div class="card"><h3>Meeting Overview</h3>
+        <p>One per workspace, and a global one reached from Microsoft Teams.</p></div>
+      <div class="card"><h3>Contract Overview</h3>
+        <p>Contracts tracked across workspaces.</p></div>
+    </div>
+  </section>
+
+  <section id="creation">
+    <h2>Workspace site creation</h2>
+    <p>A new workspace is created from the Workplace: <b>Actions &rarr; New Workspace</b>, choose a template, fill in the form.</p>
+    <div class="callout"><b>The form is configuration-driven.</b> Its fields come from a <b>Dynamic Form Configuration</b> list on the Workplace site, so each template has its own fields. A Customer Project has two steps: <b>General</b> (title, project number, customer, legal entity, project leader, owners, members, site sharing, Add to Uplift) and <b>Project Details</b> (type, category, priority, phase, status, flags and planned values).</div>
+    <p>Site titles and URLs are generated from set formats, for example <code>PRJ + customer + title + (project number)</code>.</p>
+    <h3>What happens after Save</h3>
+    <ol class="steps">
+      <li>An entry appears in the <b>Workspaces</b> list with status <b>New</b>.</li>
+      <li>A background service sets it to <b>In Progress</b>.</li>
+      <li>After provisioning (about 15 minutes) it becomes <b>Created</b>.</li>
+      <li>The creator receives an <b>email notification</b>.</li>
+      <li>Until then, the request also shows under <b>My Pending Requests</b>.</li>
+    </ol>
+  </section>
+
+  <section id="modules">
+    <h2>Key modules</h2>
+    <div class="grid">
+
+      <div class="card"><span class="tag">Customer + Customer Project</span><h3>Tasks</h3>
+        <p>A task list and a Kanban view in each workspace. Content types: Customer Task, Project Task, Action Item, Email Task.</p>
+        <ul><li>Dependencies: Parent, Depends On, Child</li><li>Notifications: assigned, updated, reminder, due date, overdue</li></ul></div>
+
+      <div class="card"><span class="tag">Outlook / Teams</span><h3>Meetings</h3>
+        <p>A meeting is created in Outlook or Teams and linked to a workspace with the <b>Meet by bs one</b> add-in.</p>
+        <ul><li>Agenda items with outcomes: Information, Suggestion, Decision, Action Item</li><li>Action Items become Tasks</li><li>Meeting Protocol (PDF), optionally emailed</li></ul></div>
+
+      <div class="card"><span class="tag">Outlook add-in</span><h3>Email Outlook Add-in</h3>
+        <p>The <b>"bs one: workplace"</b> button in Outlook imports emails into a workspace.</p>
+        <ul><li>Workspace chosen by search, My Workspaces list, or automatically from the subject</li><li>Metadata: Document Type, Categories, Source</li><li>Import Attachments toggle (on by default), optional task creation</li><li>Imported emails show in Email Overview</li></ul></div>
+
+      <div class="card"><span class="tag">Customer + Customer Project</span><h3>Document management</h3>
+        <p>A default document library per workspace, with folders set up by Default Folder Provisioning, and a global Documents Search Center.</p>
+        <p><b>Create from a template:</b> the <b>Templates</b> button opens a panel (All Templates, Administration, Finance, Projects) from the Workplace's Office Templates library. Pick a template, name it, click <b>Create</b>. The template's metadata is copied to the new document.</p></div>
+
+      <div class="card"><span class="tag cp">Customer Project only</span><h3>Risks</h3>
+        <p>A Risks list with Probability (Rare to Almost Certain) and Impact (Insignificant to Catastrophic), and the same two ratings after a mitigation <b>Measure</b>. It feeds the Project Dashboard's risk matrix.</p></div>
+
+      <div class="card"><span class="tag cp">Customer Project only</span><h3>Project Management</h3>
+        <p>A left-navigation menu with <b>Risks, Budget and Work Packages</b>. Clicking the menu itself opens the <b>Project Dashboard</b>: a 5&times;5 risk matrix (green, yellow, red) and a risk list.</p></div>
+
+      <div class="card"><span class="tag cp">Customer Project only</span><h3>Work Packages</h3>
+        <p>A breakdown of the project's scope in parent and child levels, to any depth. It is the <b>effort-booking unit</b> in the separate Uplift time-booking app, which drives invoice generation.</p>
+        <ul><li><b>Add to Uplift?</b> toggle at creation (off by default) creates a default Work Package named after the site</li><li>Statuses: Active (default), Inactive, Implemented, Done</li></ul></div>
+
+      <div class="card"><span class="tag cs">One customer only</span><h3>NCR (Non-Conformance Report)</h3>
+        <p>Records and tracks quality problems on that customer's Order workspace. Seven statuses:</p>
+        <p><b>Created, Ready for Assessment, Assessment, Analysis, Repairing, Prevention, Completed.</b></p>
+        <ul><li>Role-based access, assessment and analysis, supplier complaints, repair and preventive measures</li><li>Tasks, document and email links, PDF report, edit locking, notifications, dashboards</li></ul></div>
+
+    </div>
+  </section>
+
+  <section id="variants">
+    <h2>Templates, lifecycle and customer variants</h2>
+    <div class="two">
+      <div class="card"><h3>Workspace templates</h3>
+        <p><b>Customer</b> and <b>Customer Project</b> are the only confirmed Generic templates. Other templates are customer-specific or still to be confirmed.</p></div>
+      <div class="card"><h3>Customer variants</h3>
+        <p>The <b>Generic</b> (default) behaviour is documented once. Each named customer is documented only where it differs from Generic, for example NCR, order-number matching in the Outlook add-in, and extra overview pages in Meetings.</p></div>
+    </div>
+    <h3 style="margin-top:16px">Workspace lifecycle</h3>
+    <div class="flow" role="img" aria-label="Created, then Active, then Archived, then Unarchived back to Active or Removed">
+      <span class="node">Created</span><span class="arr">&rarr;</span>
+      <span class="node">Active</span><span class="arr">&rarr;</span>
+      <span class="node">Archived (read-only)</span><span class="arr">&rarr;</span>
+      <span class="node">Unarchived (back to Active)</span><span class="arr">or</span>
+      <span class="node end">Removed (deleted)</span>
+    </div>
+  </section>
+
+  <section id="qa">
+    <h2>QA scope</h2>
+    <table>
+      <tr><th style="width:30%">Area</th><th>What is covered</th></tr>
+      <tr><td>Manual testing</td><td>Test cases from user stories, smoke and regression suites, exploratory testing.</td></tr>
+      <tr><td>Automation</td><td>Selenium WebDriver with Java, TestNG and Maven, using the Page Object Model and data-driven tests.</td></tr>
+      <tr><td>CI/CD</td><td>GitHub Actions builds the project and runs the smoke tests on every push.</td></tr>
+      <tr><td>Knowledge base</td><td>A structured QA knowledge base across the 30 modules, used with Claude for test generation and product Q&amp;A.</td></tr>
+    </table>
+    <div class="callout warn"><b>To be confirmed:</b> detailed architecture, the full navigation map, and which modules each template enables.</div>
+  </section>
+
+</main>
+
+<footer>
+  <p>&copy; 2026 Dharmesh Katariya | QA Portfolio &nbsp;|&nbsp; <a href="../index.html">Back to portfolio</a></p>
+</footer>
+
+</body>
+</html>
