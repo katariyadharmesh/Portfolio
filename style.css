@@ -237,14 +237,23 @@ li { margin-bottom: 4px; }
 .btn-dark:hover, .btn-dark:focus-visible { background: var(--blue); color: #fff; outline: none; }
 .btn-dark.solid { background: var(--blue); color: #fff; }
 .btn-dark.solid:hover, .btn-dark.solid:focus-visible { background: transparent; color: var(--blue); }
-.resume-frame {
-    width: 100%;
-    height: 820px;
+.resume-card { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; }
+.resume-thumb {
+    flex: 0 0 170px;
+    display: block;
     border: 1px solid var(--line);
-    border-radius: 8px;
-    background: #fff;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+    transition: transform 0.15s, box-shadow 0.15s;
 }
-.resume-note { display: none; color: var(--muted); font-size: 0.88rem; margin: 10px 0 0; }
+.resume-thumb:hover, .resume-thumb:focus-visible {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+    outline: none;
+}
+.resume-thumb img { display: block; width: 100%; height: auto; }
+.resume-info { flex: 1 1 260px; }
 
 /* ---------- Contact ---------- */
 .contact-grid {
@@ -268,10 +277,6 @@ footer {
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .project, .btn { transition: none; }
-}
-@media (max-width: 760px) {
-    .resume-frame { display: none; }   /* phones cannot show PDFs inline reliably */
-    .resume-note { display: block; }
 }
 @media (max-width: 560px) {
     nav.menu ul { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; }
