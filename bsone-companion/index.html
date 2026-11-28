@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>bs one: companion | QA Project Summary</title>
+    <meta name="description" content="A short project summary of bs one: companion, the mobile app for Android and iOS that shows News, documents, tasks, workspaces, the company directory and absences from the bs one SharePoint apps for the signed-in user.">
+    <!-- Same stylesheet as the portfolio home page, so both pages share one look -->
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        /* Only what this page needs on top of the shared portfolio style */
+        .two { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+        .chip.red { background: #fdecea; color: #b3261e; }
+        .tagline-row { margin-bottom: 8px; }
+        code { background: var(--soft); padding: 1px 6px; border-radius: 4px; font-size: 0.9em; }
+
+        .callout { background: var(--soft); border-left: 4px solid var(--blue); padding: 14px 18px; border-radius: 6px; margin: 14px 0; }
+        .callout.warn { background: #fff6e0; border-left-color: #d89b00; }
+
+        .steps { counter-reset: s; list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+        .steps li { counter-increment: s; background: var(--card); border-radius: 10px; padding: 16px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.09); font-size: 0.93rem; margin: 0; }
+        .steps li::before {
+            content: counter(s);
+            display: flex; align-items: center; justify-content: center;
+            width: 28px; height: 28px; margin-bottom: 8px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--blue), var(--cyan));
+            color: #fff; font-weight: bold; font-size: 0.9rem;
+        }
+
+        .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0; }
+        .node { background: var(--card); border: 2px solid var(--blue); border-radius: 8px; padding: 7px 14px; font-size: 0.9rem; font-weight: 600; }
+        .node.end { border-color: #b3261e; color: #b3261e; }
+        .arr { color: var(--blue); font-weight: bold; }
+
+        .table-wrap { overflow-x: auto; border-radius: 10px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.09); }
+        table { border-collapse: collapse; width: 100%; background: var(--card); font-size: 0.95rem; }
+        th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+        th { background: var(--soft); color: #1b6fc2; }
+        tr:last-child td { border-bottom: none; }
+    </style>
+</head>
+<body>
+
+<nav class="menu" aria-label="Page sections">
+    <ul>
+        <li><a href="../index.html">&larr; Portfolio</a></li>
+        <li><a href="#basics">The basics</a></li>
+        <li><a href="#login">Login</a></li>
+        <li><a href="#home">Home and News</a></li>
+        <li><a href="#directory">Directory</a></li>
+        <li><a href="#activity">Activity Board</a></li>
+        <li><a href="#absence">Absence</a></li>
+        <li><a href="#more">More menu</a></li>
+        <li><a href="#tbc">To be confirmed</a></li>
+    </ul>
+</nav>
+
+<header class="hero">
+    <h1>bs one: companion</h1>
+    <p class="role">QA Project Summary</p>
+    <p class="tagline">The mobile app for Android and iOS that brings the bs one SharePoint apps to the phone: News from the portal, the signed-in user's documents, tasks and workspaces, the company directory and absences.</p>
+    <div class="chips" style="justify-content:center; margin-top:16px;">
+        <span class="chip">Mobile app</span>
+        <span class="chip">Android &amp; iOS</span>
+        <span class="chip">SharePoint data</span>
+        <span class="chip">Release 1.9</span>
+    </div>
+    <div class="hero-links">
+        <a class="btn solid" href="#login">Login</a>
+        <a class="btn" href="../index.html">Back to portfolio</a>
+    </div>
+</header>
+
+<div class="stats">
+    <div class="stat"><b>2</b><span>Login types</span></div>
+    <div class="stat"><b>5</b><span>Directory tabs</span></div>
+    <div class="stat"><b>4</b><span>Activity Board tabs</span></div>
+    <div class="stat"><b>2</b><span>Absence views</span></div>
+</div>
+
+<section id="basics">
+    <h2>The basics: what companion is</h2>
+    <p>companion is installed from the Play Store (Android) or the App Store (iOS) by searching for the publisher name and tapping <b>bs one: companion</b>. It shows data that lives in the bs one SharePoint apps, always for the <b>current user</b>.</p>
+    <div class="two">
+        <div class="card">
+            <h3>Where the data comes from</h3>
+            <p><b>News</b> comes from the portal. <b>Documents, tasks and workspaces</b> come from SharePoint and are shown for the signed-in user. The <b>directory</b> and the <b>absence</b> module add contacts and who is away.</p>
+        </div>
+        <div class="card">
+            <h3>Before the first login</h3>
+            <p>A <b>Company number</b> must be created for the organisation first. The user then signs in either with a Microsoft 365 account or, without one, with the employee number and a one-time code.</p>
+        </div>
+    </div>
+</section>
+
+<section id="login">
+    <h2>Login and onboarding</h2>
+    <div class="two">
+        <div class="card">
+            <div class="tagline-row"><span class="chip">AAD user</span></div>
+            <h3>Login with a Microsoft 365 account</h3>
+            <p>Needs a valid, active M365 account. The user enters the <b>user principal name</b> or the <b>employee number</b> in the Identity field. With an employee number, the <b>Company number is mandatory</b>. <b>Connect</b> opens the Microsoft sign-in page after the Terms of services pop-up, and <b>Reset</b> clears the Identity field.</p>
+        </div>
+        <div class="card">
+            <div class="tagline-row"><span class="chip green">Non-AD user</span></div>
+            <h3>Login without an M365 account</h3>
+            <p>For users with no AD / AAD account. They enter the employee number and company number, then <b>first name and last name (mandatory)</b> plus a <b>mobile number or email</b> that receives a <b>one-time password</b>, and confirm with <b>Validate</b>. These details are not shown anywhere in the app.</p>
+        </div>
+    </div>
+    <ol class="steps">
+        <li><b>Install</b> the app from the Play Store or the App Store.</li>
+        <li><b>Identify</b> with the user principal name or the employee number and company number.</li>
+        <li><b>Sign in</b> on the Microsoft page, or validate the one-time code for a non-AD user.</li>
+        <li><b>Wait</b> for the "Loading News" message to end; the app is then ready.</li>
+        <li><b>Get started</b> with the Welcome pop-up and the Onboarding page, shown to new users for the configured number of days.</li>
+    </ol>
+    <div class="callout">A <b>non-AD user</b> sees only the <b>Home, News, Topics and Settings</b> tabs.</div>
+</section>
+
+<section id="home">
+    <h2>Home and News</h2>
+    <div class="grid">
+        <div class="card"><div class="tagline-row"><span class="chip">Home</span></div><h3>Top News</h3>
+            <p>A slider of top news with the view count, comment count, a like button and the <b>unread news</b> count.</p></div>
+        <div class="card"><div class="tagline-row"><span class="chip">Home</span></div><h3>Clock-in</h3>
+            <p>The attendance summary of the current day. The user clocks in from the button or the icon, picks another date to see past logs, and <b>Manage</b> opens the manage attendance web page.</p></div>
+        <div class="card"><div class="tagline-row"><span class="chip">Home</span></div><h3>Applications and links</h3>
+            <p>All quick links. Tapping a link opens it in the default browser.</p></div>
+    </div>
+
+    <h3>News tab</h3>
+    <p>Current information of the organisation. Users <b>search and filter</b> the list, and <b>like, comment on and bookmark</b> a news item; the comment count is shown.</p>
+    <div class="grid">
+        <div class="card"><h3>Comment, like and bookmark</h3>
+            <p><b>Post Comment</b> publishes a comment, and comments can contain emojis. The like icon adds a like and shows the count. The bookmark icon marks the news as a favourite.</p></div>
+        <div class="card"><h3>Report and block a comment</h3>
+            <p>A user can report another user's comment from the Report screen. With <b>Block this user</b> ticked, that user's comments are blocked from all news.</p></div>
+        <div class="card"><h3>Consolidate setting</h3>
+            <p><b>On:</b> the views, likes and comments of the translated versions of a news item are added up. <b>Off:</b> only the counts of the version being read are shown.</p></div>
+        <div class="card"><h3>HR News and Bookmarks</h3>
+            <p>A <b>category tab</b> (categories are defined by the organisation) lists the news for that category. The <b>Bookmark</b> tab lists all news the logged-in user bookmarked.</p></div>
+        <div class="card"><h3>Compact or standard display</h3>
+            <p>Set in <b>More &rarr; Settings</b> with the <b>Compact News Display</b> toggle. On gives the compact layout, off the standard layout.</p></div>
+    </div>
+</section>
+
+<section id="directory">
+    <h2>Directory</h2>
+    <p>Phone numbers of people, emergency contacts, and team and department information.</p>
+    <div class="grid">
+        <div class="card"><div class="tagline-row"><span class="chip">Directory</span></div><h3>Company Directory</h3>
+            <p>The default tab, with all contacts of the organisation. A user can call, start a Teams call or send an email to a contact, search for people and <b>sync all contacts</b> to the phone's own directory.</p></div>
+        <div class="card"><div class="tagline-row"><span class="chip">Directory</span></div><h3>Favourite</h3>
+            <p>The contacts marked as favourite.</p></div>
+        <div class="card"><div class="tagline-row"><span class="chip">Directory</span></div><h3>My Team</h3>
+            <p>The users who are in the same team.</p></div>
+        <div class="card"><div class="tagline-row"><span class="chip">Directory</span></div><h3>Emergency Number</h3>
+            <p>All emergency numbers, with a call started directly from the icon.</p></div>
+        <div class="card"><div class="tagline-row"><span class="chip">Directory</span></div><h3>Department</h3>
+            <p>All departments of the organisation.</p></div>
+    </div>
+</section>
+
+<section id="activity">
+    <h2>Activity Board</h2>
+    <p>The SharePoint documents, tasks and workspaces of the signed-in user, opened from the <b>Activities</b> icon.</p>
+    <div class="grid">
+        <div class="card"><div class="tagline-row"><span class="chip">Activity Board</span></div><h3>Documents</h3>
+            <p>The documents the user <b>created or modified</b>. The three-dot menu offers Open in browser, Open library, Download and Add to favourite.</p></div>
+        <div class="card"><div class="tagline-row"><span class="chip">Activity Board</span></div><h3>Tasks</h3>
+            <p>The tasks assigned to the user. For now only <b>To Do, SharePoint and Planner</b> tasks are supported. Actions: Open in browser and Open library.</p></div>
+        <div class="card"><div class="tagline-row"><span class="chip">Activity Board</span></div><h3>Workspace</h3>
+            <p>All workspaces assigned to the user, each with an icon for its type, such as customer, supplier, committee or customer project. Actions: Open in browser and Add to favourite.</p></div>
+        <div class="card"><div class="tagline-row"><span class="chip">Activity Board</span></div><h3>Following</h3>
+            <p>The documents and workspaces the user marked as favourite.</p></div>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <tr><th style="width:24%">Item</th><th style="width:38%">Actions available</th><th>What the action does</th></tr>
+            <tr><td>Document</td><td>Open in browser, Open library, Download, Add to favourite</td><td>Opens the link, opens the document set, downloads the file, or marks it as a favourite.</td></tr>
+            <tr><td>Task</td><td>Open in browser, Open library</td><td>Opens the task link, or opens the task set.</td></tr>
+            <tr><td>Workspace</td><td>Open in browser, Add to favourite</td><td>Opens the workspace link, or marks it as a favourite.</td></tr>
+        </table>
+    </div>
+</section>
+
+<section id="absence">
+    <h2>Absence</h2>
+    <p>The <b>Absence</b> tab is under the <b>More</b> menu. Users add their own absence and see who is away today.</p>
+    <div class="two">
+        <div class="card">
+            <h3>Today's Absence</h3>
+            <p>Lists all users who are absent today: the absences of the <b>parent legal entity</b> and of the user's own legal entity.</p>
+        </div>
+        <div class="card">
+            <h3>My Absence</h3>
+            <p>Shows the user's own absences. The <b>+</b> icon adds a new one, and <b>Submit</b> saves it. A user can <b>edit or delete</b> an absence.</p>
+        </div>
+    </div>
+    <div class="callout">The <b>parent legal entity</b> is the default legal entity created with the tenant. Several child legal entities can be created under it.</div>
+</section>
+
+<section id="more">
+    <h2>More menu</h2>
+    <div class="grid">
+        <div class="card"><div class="tagline-row"><span class="chip green">More</span></div><h3>Notifications</h3>
+            <p>Important notifications of the types <b>warning, information and failure</b>.</p></div>
+        <div class="card"><div class="tagline-row"><span class="chip green">More</span></div><h3>Topics</h3>
+            <p>The <b>Onboarding</b> tab lists onboarding pages and can be searched. The <b>Others</b> tab lists all other pages and can be searched and filtered.</p></div>
+        <div class="card"><div class="tagline-row"><span class="chip green">More</span></div><h3>Settings</h3>
+            <p>The general settings, for example the Compact News Display toggle.</p></div>
+    </div>
+</section>
+
+<section id="tbc">
+    <h2>To be confirmed</h2>
+    <div class="callout warn"><b>To be confirmed:</b> the QA scope for this product (manual testing, test management, documentation, automation); how it is tested on Android and iOS; which Microsoft 365 and non-AD test users are used; how the connection to the portal, absence and directory data is covered by tests; and whether any customer variants exist.</div>
+</section>
+
+<footer>
+    <p>&copy; 2026 Dharmesh Katariya | QA Portfolio &nbsp;|&nbsp; <a href="../index.html" style="color:#fff">Back to portfolio</a></p>
+</footer>
+
+</body>
+</html>
