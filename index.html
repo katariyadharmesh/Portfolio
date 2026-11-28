@@ -2,77 +2,246 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Dharmesh Katariya | QA Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dharmesh Katariya | Senior QA Engineer</title>
+    <meta name="description" content="Portfolio of Dharmesh Katariya, Senior QA Engineer / QA Lead with 10+ years of experience in manual testing, Selenium automation, API testing and SharePoint Online / Microsoft 365 products.">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header>
-    <img src="images/profile.JPG" alt="Dharmesh Katariya">
+<nav class="menu" aria-label="Page sections">
+    <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">My Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<header class="hero">
+    <img src="images/profile-square.jpg" alt="Dharmesh Katariya">
     <h1>Dharmesh Katariya</h1>
-    <p>QA Test Engineer | Manual • Automation • API • Performance • Security</p>
+    <p class="role">Senior QA Engineer / QA Lead</p>
+    <p class="tagline">Manual &bull; Automation &bull; API &bull; AI-Assisted QA &mdash; SharePoint Online and Microsoft 365 products</p>
+    <div class="hero-links">
+        <a class="btn solid" href="#projects">View my projects</a>
+        <a class="btn" href="https://www.linkedin.com/in/dharmesh-professional/">LinkedIn</a>
+        <a class="btn" href="mailto:katariyadharm63@gmail.com">Email me</a>
+    </div>
 </header>
+
+<div class="stats">
+    <div class="stat"><b>10+</b><span>Years in QA</span></div>
+    <div class="stat"><b>9</b><span>Testers led at peak</span></div>
+    <div class="stat"><b>9</b><span>Domains tested</span></div>
+    <div class="stat"><b>ISTQB</b><span>Certified Tester</span></div>
+</div>
 
 <section id="about">
     <h2>About Me</h2>
-    <p>
-        I am a dedicated QA Test Engineer with hands-on experience in ensuring
-        software quality through structured manual and automated testing.
-        I focus on delivering reliable, scalable, and defect-free applications.
-    </p>
+    <div class="card">
+        <p>
+            Senior QA Engineer / QA Lead with 10+ years of experience in software testing and quality assurance
+            across enterprise web applications, SharePoint Online, Microsoft 365 solutions, Windows desktop / SaaS
+            applications, mobile applications, REST APIs and database testing.
+        </p>
+        <p>
+            I cover the complete QA lifecycle: requirement and user story analysis, test planning, test case design,
+            functional and regression testing, defect management, risk-based testing, UAT and release validation.
+            I also lead and mentor QA teams, coordinate sprint-level testing and defect triage, and communicate
+            quality risks to stakeholders.
+        </p>
+        <p>
+            <b>AI-assisted QA:</b> I built a QA project using Claude Code, MCP and a product-specific knowledge base
+            to speed up test case generation, bug analysis, documentation, regression updates and product Q&amp;A,
+            while keeping QA review and validation as part of the process.
+        </p>
+    </div>
 </section>
 
 <section id="skills">
-    <h2>My Skills</h2>
-    <ul>
-        <li>Manual Testing (Functional, Regression, Smoke, Sanity)</li>
-        <li>Automation Testing (Selenium, Java)</li>
-        <li>API Testing (Postman, REST APIs)</li>
-        <li>Performance Testing (JMeter – Basics)</li>
-        <li>Security Testing (OWASP awareness)</li>
-        <li>Test Case Design & Defect Management</li>
-    </ul>
+    <h2>Skills</h2>
+    <div class="grid">
+        <div class="card">
+            <h3>Testing</h3>
+            <div class="chips">
+                <span class="chip">Functional</span>
+                <span class="chip">Regression</span>
+                <span class="chip">Smoke / Sanity</span>
+                <span class="chip">Integration</span>
+                <span class="chip">End-to-End</span>
+                <span class="chip">UAT</span>
+                <span class="chip">Risk-based</span>
+            </div>
+        </div>
+        <div class="card">
+            <h3>Automation &amp; CI/CD</h3>
+            <div class="chips">
+                <span class="chip green">Selenium WebDriver</span>
+                <span class="chip green">Java</span>
+                <span class="chip green">TestNG</span>
+                <span class="chip green">Maven</span>
+                <span class="chip green">Page Object Model</span>
+                <span class="chip green">GitHub Actions</span>
+            </div>
+        </div>
+        <div class="card">
+            <h3>API, Database &amp; Performance</h3>
+            <div class="chips">
+                <span class="chip">Postman</span>
+                <span class="chip">REST API validation</span>
+                <span class="chip">SQL Server</span>
+                <span class="chip">MySQL</span>
+                <span class="chip">JMeter</span>
+            </div>
+        </div>
+        <div class="card">
+            <h3>Process &amp; Tools</h3>
+            <div class="chips">
+                <span class="chip">Azure DevOps</span>
+                <span class="chip">JIRA</span>
+                <span class="chip">Agile / Scrum</span>
+                <span class="chip">SDLC / STLC</span>
+                <span class="chip">Defect management</span>
+                <span class="chip">Claude Code &amp; MCP</span>
+            </div>
+        </div>
+    </div>
 </section>
 
 <section id="projects">
     <h2>My Projects</h2>
-    <div class="card">
-        <h3>Java Automation Basics</h3>
-        <p>Automation scripts using Java fundamentals and Selenium concepts.</p>
-    </div>
+    <div class="grid">
+        <a class="card project" href="https://katariyadharmesh.github.io/Portfolio/bsone-workplace/index.html">
+            <h3>bs one Workplace</h3>
+            <p>QA project summary of a SharePoint Online / Microsoft 365 product: overview pages, workspace creation, key modules and QA scope.</p>
+            <div class="chips">
+                <span class="chip">SharePoint Online</span>
+                <span class="chip">Microsoft 365</span>
+                <span class="chip green">Selenium + CI/CD</span>
+            </div>
+            <span class="open">Open the project summary &rarr;</span>
+        </a>
 
-    <div class="card">
-        <h3>Manual Testing Projects</h3>
-        <p>Real-world test case design, bug reporting, and test execution.</p>
-    </div>
-
-    <div class="card">
-        <h3>bs one Workplace – QA Project Summary</h3>
-        <p>A short summary of a SharePoint Online / Microsoft 365 product I test: overview pages, workspace creation, key modules and QA scope.</p>
-        <p><a href="bsone-workplace/index.html">Open the project summary</a></p>
+        <div class="card project soon">
+            <h3>Next project</h3>
+            <p>Another project will be added here soon.</p>
+        </div>
     </div>
 </section>
 
-<section id="services">
-    <h2>My Services</h2>
-    <ul>
-        <li>Manual Testing for Web Applications</li>
-        <li>Automation Test Script Development</li>
-        <li>API Testing & Validation</li>
-        <li>Test Case & Test Plan Creation</li>
-        <li>Quality Consulting for Projects</li>
-    </ul>
+<section id="experience">
+    <h2>Experience</h2>
+    <div class="timeline">
+
+        <div class="job">
+            <div class="when">Nov 2021 &ndash; Present</div>
+            <h3>Quality Assurance Team Lead</h3>
+            <div class="where">baliosoft &middot; Ahmedabad, Gujarat, India</div>
+            <ul>
+                <li>Testing enterprise content management and collaboration products built on SharePoint technology (directory, workspaces, quality management, news portal, time booking, Teams app).</li>
+                <li>Leading a QA team: test cases, execution, bug reporting, progress tracking and conflict resolution.</li>
+                <li>Building Selenium automation scripts for web applications, run through GitHub Actions.</li>
+                <li>Taking part in team hiring and interviews.</li>
+            </ul>
+        </div>
+
+        <div class="job">
+            <div class="when">May 2021 &ndash; Nov 2021</div>
+            <h3>Associate Team Lead</h3>
+            <div class="where">Casepoint LLC &middot; Surat, Gujarat, India</div>
+            <ul>
+                <li>eDiscovery domain: data processing, analytics, review and production.</li>
+                <li>Managed a team of 9 testers: test case creation and execution, sprint and QA meetings, regression testing and reporting risks to stakeholders.</li>
+                <li>Coached team members and improved the testing process.</li>
+            </ul>
+        </div>
+
+        <div class="job">
+            <div class="when">Jul 2018 &ndash; May 2021</div>
+            <h3>Senior Software Tester</h3>
+            <div class="where">Casepoint LLC</div>
+            <ul>
+                <li>Analysed requirements in backlog refinement and identified test scenarios for each sprint.</li>
+                <li>Created and executed test cases, reported defects with clear steps to reproduce, and ran production regression testing for each release.</li>
+            </ul>
+        </div>
+
+        <div class="job">
+            <div class="when">Jun 2017 &ndash; Jul 2018</div>
+            <h3>Software Tester</h3>
+            <div class="where">Engross Infotech &middot; Greater Surat Area</div>
+            <ul>
+                <li>Domains: booking platform, social welfare and mobile device management.</li>
+                <li>Analysed requirements, executed test cases and handled the defect life cycle.</li>
+            </ul>
+        </div>
+
+        <div class="job">
+            <div class="when">Apr 2016 &ndash; May 2017</div>
+            <h3>Software Tester</h3>
+            <div class="where">Bizega Softech LLP &middot; Greater Surat Area</div>
+            <ul>
+                <li>Domains: finance and accounting, business CRM and e-commerce.</li>
+                <li>Analysed project requirements and tested the applications, with defect triage and retesting.</li>
+            </ul>
+        </div>
+
+    </div>
+</section>
+
+<section id="education">
+    <h2>Education &amp; Certifications</h2>
+    <div class="grid">
+        <div class="card">
+            <h3>Education</h3>
+            <ul class="cert-list">
+                <li><b>B.Tech, Information Technology</b>
+                    <small>Dharmsinh Desai University &middot; 2012 &ndash; 2015 &middot; First Class</small></li>
+                <li><b>Diploma, Information Technology</b>
+                    <small>B.S. Patel Polytechnic, Ganpat University &middot; 2009 &ndash; 2012 &middot; Distinction</small></li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>Certifications</h3>
+            <ul class="cert-list">
+                <li><b>Certified Tester Foundation Level (CTFL)</b>
+                    <small>ISTQB &middot; Nov 2020</small></li>
+                <li><b>Scrum Fundamentals Certified (SFC)</b>
+                    <small>VMEdu &middot; Aug 2023</small></li>
+                <li><b>Agile Testing</b>
+                    <small>LinkedIn &middot; Aug 2023</small></li>
+                <li><b>Scrum Foundation Certification</b>
+                    <small>Casepoint &middot; Jan 2020</small></li>
+                <li><b>Certified Testing Professional</b>
+                    <small>Innate Labs &middot; Feb 2016</small></li>
+            </ul>
+        </div>
+    </div>
 </section>
 
 <section id="contact">
     <h2>Contact Me</h2>
-    <p>Email: your-email@gmail.com</p>
-    <p>GitHub: github.com/katariyadharmesh</p>
-    <p>LinkedIn: linkedin.com/in/your-profile</p>
+    <div class="contact-grid">
+        <div class="card contact-card">
+            <span class="label">Email</span>
+            <a href="mailto:katariyadharm63@gmail.com">katariyadharm63@gmail.com</a>
+        </div>
+        <div class="card contact-card">
+            <span class="label">LinkedIn</span>
+            <a href="https://www.linkedin.com/in/dharmesh-professional/">linkedin.com/in/dharmesh-professional</a>
+        </div>
+        <div class="card contact-card">
+            <span class="label">GitHub</span>
+            <a href="https://github.com/katariyadharmesh">github.com/katariyadharmesh</a>
+        </div>
+    </div>
 </section>
 
 <footer>
-    <p>© 2026 Dharmesh Katariya | QA Portfolio</p>
+    <p>&copy; 2026 Dharmesh Katariya | QA Portfolio</p>
 </footer>
 
 </body>
