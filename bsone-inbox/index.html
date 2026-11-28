@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>bs one: Inbox | QA Project Summary</title>
+    <meta name="description" content="A short project summary of bs one: Inbox, a web application that sorts customer and supplier emails into order and invoice libraries, reads the PDFs, assigns customers and suppliers by email domain and runs the supplier invoice approval.">
+    <!-- Same stylesheet as the portfolio home page, so both pages share one look -->
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        /* Only what this page needs on top of the shared portfolio style */
+        .two { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+        .chip.red { background: #fdecea; color: #b3261e; }
+        .tagline-row { margin-bottom: 8px; }
+        code { background: var(--soft); padding: 1px 6px; border-radius: 4px; font-size: 0.9em; }
+
+        .callout { background: var(--soft); border-left: 4px solid var(--blue); padding: 14px 18px; border-radius: 6px; margin: 14px 0; }
+        .callout.warn { background: #fff6e0; border-left-color: #d89b00; }
+
+        .steps { counter-reset: s; list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+        .steps li { counter-increment: s; background: var(--card); border-radius: 10px; padding: 16px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.09); font-size: 0.93rem; margin: 0; }
+        .steps li::before {
+            content: counter(s);
+            display: flex; align-items: center; justify-content: center;
+            width: 28px; height: 28px; margin-bottom: 8px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--blue), var(--cyan));
+            color: #fff; font-weight: bold; font-size: 0.9rem;
+        }
+
+        .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0; }
+        .node { background: var(--card); border: 2px solid var(--blue); border-radius: 8px; padding: 7px 14px; font-size: 0.9rem; font-weight: 600; }
+        .node.end { border-color: #b3261e; color: #b3261e; }
+        .arr { color: var(--blue); font-weight: bold; }
+
+        .table-wrap { overflow-x: auto; border-radius: 10px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.09); }
+        table { border-collapse: collapse; width: 100%; background: var(--card); font-size: 0.95rem; }
+        th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+        th { background: var(--soft); color: #1b6fc2; }
+        tr:last-child td { border-bottom: none; }
+    </style>
+</head>
+<body>
+
+<nav class="menu" aria-label="Page sections">
+    <ul>
+        <li><a href="../index.html">&larr; Portfolio</a></li>
+        <li><a href="#basics">The basics</a></li>
+        <li><a href="#orders">Customer orders</a></li>
+        <li><a href="#invoices">Supplier invoices</a></li>
+        <li><a href="#approval">Invoice approval</a></li>
+        <li><a href="#tbc">To be confirmed</a></li>
+    </ul>
+</nav>
+
+<header class="hero">
+    <h1>bs one: Inbox</h1>
+    <p class="role">QA Project Summary</p>
+    <p class="tagline">A web application that manages the orders and invoices a company receives by email: it sorts the emails by domain, reads the PDFs, assigns the customer or supplier and runs the supplier invoice approval.</p>
+    <div class="chips" style="justify-content:center; margin-top:16px;">
+        <span class="chip">Email-driven</span>
+        <span class="chip">PDF data extraction</span>
+        <span class="chip">Orders &amp; invoices</span>
+        <span class="chip">Approval workflow</span>
+    </div>
+    <div class="hero-links">
+        <a class="btn solid" href="#approval">Invoice approval</a>
+        <a class="btn" href="../index.html">Back to portfolio</a>
+    </div>
+</header>
+
+<div class="stats">
+    <div class="stat"><b>2</b><span>Email-driven process flows</span></div>
+    <div class="stat"><b>3</b><span>Views for orders and for invoices</span></div>
+    <div class="stat"><b>3</b><span>Approval roles</span></div>
+    <div class="stat"><b>7</b><span>Key product features</span></div>
+</div>
+
+<section id="basics">
+    <h2>The basics: what Inbox does</h2>
+    <p>Inbox receives company emails and turns the order and invoice PDFs in them into entries that people can check, update and approve.</p>
+    <div class="two">
+        <div class="card">
+            <h3>Sorting and assigning</h3>
+            <p>Customer and supplier emails are <b>sorted automatically</b> into separate libraries by the domain they come from. The domain is also used to <b>assign the customer</b> to an order and the <b>supplier</b> to an invoice.</p>
+        </div>
+        <div class="card">
+            <h3>Reading the PDFs</h3>
+            <p>Data is <b>extracted from the order and invoice PDFs</b> to save manual entry. Users read the PDF in an <b>integrated PDF viewer</b> and can update the data of an order or an invoice.</p>
+        </div>
+    </div>
+    <div class="callout"><b>Home page:</b> two web parts, one that shows the <b>Orders</b> and one that shows the <b>Invoices</b>, give quick access to both.</div>
+    <div class="grid">
+        <div class="card"><h3>Key product features</h3>
+            <ul>
+                <li>Automatically separates customer and supplier emails.</li>
+                <li>Shows PDF files in an integrated viewer.</li>
+                <li>Automatically extracts data from invoices and orders.</li>
+                <li>Lets users update the data of invoices and orders.</li>
+                <li>Automatically assigns customers and suppliers.</li>
+                <li>Streamlines the supplier invoice approval.</li>
+                <li>Offers separate views for orders and invoices.</li>
+            </ul></div>
+    </div>
+</section>
+
+<section id="orders">
+    <h2>Customer orders</h2>
+    <p>An order starts with an email from a customer and follows five steps.</p>
+    <ol class="steps">
+        <li><b>Check</b> the first email for an <b>order PDF</b>. Only then does the order process continue.</li>
+        <li><b>Assign the customer</b>: the sender's domain is matched with the customer list to get the customer name and number, stored in the Order library.</li>
+        <li><b>Extract</b> all the data from the order PDF and fill the order entry with it.</li>
+        <li><b>Find the responsible employee</b> and employee number from the customer entry and add them to the order.</li>
+        <li><b>File</b> the order PDF in a folder named with that employee number in the Order library.</li>
+    </ol>
+    <div class="flow" role="img" aria-label="Customer email, then order PDF found, then customer assigned by domain, then data extracted, then filed in the employee folder">
+        <span class="node">Customer email</span><span class="arr">&rarr;</span>
+        <span class="node">Order PDF found</span><span class="arr">&rarr;</span>
+        <span class="node">Customer set by domain</span><span class="arr">&rarr;</span>
+        <span class="node">Data extracted</span><span class="arr">&rarr;</span>
+        <span class="node">Filed in employee folder</span>
+    </div>
+
+    <h3>Working with new orders</h3>
+    <p>The <b>New Orders</b> submenu under the Orders menu opens the New Order page. It lists the orders whose <b>status is New</b> and whose <b>responsible user is the logged-in user</b>. The <b>Show Document Panel</b> toggle opens the PDF viewer; a double-click on an order shows its PDF there. The <b>Update</b> button edits the order data.</p>
+
+    <div class="grid">
+        <div class="card"><div class="tagline-row"><span class="chip">Orders view</span></div><h3>Orders by Status</h3>
+            <p>All orders, grouped by their status.</p></div>
+        <div class="card"><div class="tagline-row"><span class="chip">Orders view</span></div><h3>Orders by Customers</h3>
+            <p>All orders, grouped by the customer name.</p></div>
+        <div class="card"><div class="tagline-row"><span class="chip">Orders view</span></div><h3>All Orders</h3>
+            <p>All orders, organised in folders named with the responsible employee number.</p></div>
+    </div>
+</section>
+
+<section id="invoices">
+    <h2>Supplier invoices</h2>
+    <p>An invoice starts with an email from a supplier and is handled in three steps.</p>
+    <ol class="steps">
+        <li><b>Extract</b> the relevant details from the invoice when the email arrives.</li>
+        <li><b>Store and assign</b>: the data goes into the Invoice library and the supplier is set from the sender's domain.</li>
+        <li><b>File</b> the invoice in a folder named with the responsible employee number.</li>
+    </ol>
+
+    <h3>Working with new invoices</h3>
+    <p>The <b>New Invoices</b> submenu under the Invoices menu opens the New Invoice page. It works like the New Order page: it lists the invoices whose <b>status is New</b> and whose <b>responsible user is the logged-in user</b>, the <b>Show Document Panel</b> toggle opens the PDF viewer, a double-click shows the invoice PDF, and <b>Update</b> edits the invoice data.</p>
+
+    <div class="grid">
+        <div class="card"><div class="tagline-row"><span class="chip">Invoices view</span></div><h3>Invoices by Status</h3>
+            <p>All invoices, grouped by their status.</p></div>
+        <div class="card"><div class="tagline-row"><span class="chip">Invoices view</span></div><h3>Invoices by Suppliers</h3>
+            <p>All invoices, grouped by the supplier name.</p></div>
+        <div class="card"><div class="tagline-row"><span class="chip">Invoices view</span></div><h3>All Invoices</h3>
+            <p>All invoices, organised in folders named with the responsible employee number.</p></div>
+    </div>
+</section>
+
+<section id="approval">
+    <h2>Invoice approval</h2>
+    <p>Once the responsible employee is found, the invoice status is set to <b>Received</b>, the invoice is moved to that employee's folder and an approval chain starts. Each step is driven by an email.</p>
+    <ol class="steps">
+        <li><b>Validate</b>: users in the <b>Dispatcher Group</b> get an email to check that all the data on the invoice is correct.</li>
+        <li><b>Approve or reject</b>: after the dispatcher confirms with OK, the responsible <b>approver</b> gets an email to approve or reject the invoice.</li>
+        <li><b>Start the payment</b>: when the invoice is approved, the <b>Bookkeeping</b> user gets an email to start the payment.</li>
+        <li><b>Bookkeeping email</b>: once the payment is started, the Bookkeeping user receives a further email for bookkeeping.</li>
+        <li><b>Approve the payment</b>: the responsible user gets an email to approve or reject the payment.</li>
+    </ol>
+    <div class="flow" role="img" aria-label="Received, then validated by the dispatcher, then approved, then payment started, then payment approved">
+        <span class="node">Received</span><span class="arr">&rarr;</span>
+        <span class="node">Dispatcher validates</span><span class="arr">&rarr;</span>
+        <span class="node">Approver approves</span><span class="arr">&rarr;</span>
+        <span class="node">Bookkeeping starts payment</span><span class="arr">&rarr;</span>
+        <span class="node">Payment approved</span>
+    </div>
+    <div class="callout">When the payment is approved, the invoice status is set to <b>Payment Approved</b>.</div>
+
+    <div class="table-wrap">
+        <table>
+            <tr><th style="width:30%">Role</th><th>What they do</th></tr>
+            <tr><td>Dispatcher Group</td><td>Reviews and confirms that the information on the invoice is correct.</td></tr>
+            <tr><td>Approver (responsible employee)</td><td>Approves or rejects the invoice, and later approves or rejects the payment.</td></tr>
+            <tr><td>Bookkeeping</td><td>Starts the payment of an approved invoice and receives the bookkeeping email.</td></tr>
+        </table>
+    </div>
+</section>
+
+<section id="tbc">
+    <h2>To be confirmed</h2>
+    <div class="callout warn"><b>To be confirmed:</b> the QA scope for this product (manual testing, test management, documentation, automation); how the email receiving and the PDF data extraction are tested; whether any customer variants exist; and what happens when an invoice is rejected, since the user guideline describes approval but not the rejection path.</div>
+</section>
+
+<footer>
+    <p>&copy; 2026 Dharmesh Katariya | QA Portfolio &nbsp;|&nbsp; <a href="../index.html" style="color:#fff">Back to portfolio</a></p>
+</footer>
+
+</body>
+</html>
