@@ -222,6 +222,30 @@ li { margin-bottom: 4px; }
 .cert-list li:last-child { border-bottom: none; }
 .cert-list small { color: var(--muted); display: block; }
 
+/* ---------- Resume ---------- */
+.resume-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 16px; }
+.btn-dark {
+    display: inline-block;
+    padding: 9px 20px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.93rem;
+    border: 2px solid var(--blue);
+    color: var(--blue);
+}
+.btn-dark:hover, .btn-dark:focus-visible { background: var(--blue); color: #fff; outline: none; }
+.btn-dark.solid { background: var(--blue); color: #fff; }
+.btn-dark.solid:hover, .btn-dark.solid:focus-visible { background: transparent; color: var(--blue); }
+.resume-frame {
+    width: 100%;
+    height: 820px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+}
+.resume-note { display: none; color: var(--muted); font-size: 0.88rem; margin: 10px 0 0; }
+
 /* ---------- Contact ---------- */
 .contact-grid {
     display: grid;
@@ -244,6 +268,10 @@ footer {
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .project, .btn { transition: none; }
+}
+@media (max-width: 760px) {
+    .resume-frame { display: none; }   /* phones cannot show PDFs inline reliably */
+    .resume-note { display: block; }
 }
 @media (max-width: 560px) {
     nav.menu ul { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; }
