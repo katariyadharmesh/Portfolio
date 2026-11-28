@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>bs one Quality | QA Project Summary</title>
+    <meta name="description" content="A short QA project summary of bs one: quality, a SharePoint Online quality management product: home page, process and document lifecycles, key modules and customer variants.">
+    <!-- Same stylesheet as the portfolio home page, so both pages share one look -->
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        /* Only what this page needs on top of the shared portfolio style */
+        .two { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+        .chip.red { background: #fdecea; color: #b3261e; }
+        .tagline-row { margin-bottom: 8px; }
+        code { background: var(--soft); padding: 1px 6px; border-radius: 4px; font-size: 0.9em; }
+
+        .callout { background: var(--soft); border-left: 4px solid var(--blue); padding: 14px 18px; border-radius: 6px; margin: 14px 0; }
+        .callout.warn { background: #fff6e0; border-left-color: #d89b00; }
+
+        .steps { counter-reset: s; list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+        .steps li { counter-increment: s; background: var(--card); border-radius: 10px; padding: 16px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.09); font-size: 0.93rem; margin: 0; }
+        .steps li::before {
+            content: counter(s);
+            display: flex; align-items: center; justify-content: center;
+            width: 28px; height: 28px; margin-bottom: 8px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--blue), var(--cyan));
+            color: #fff; font-weight: bold; font-size: 0.9rem;
+        }
+
+        .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0; }
+        .node { background: var(--card); border: 2px solid var(--blue); border-radius: 8px; padding: 7px 14px; font-size: 0.9rem; font-weight: 600; }
+        .node.end { border-color: #b3261e; color: #b3261e; }
+        .arr { color: var(--blue); font-weight: bold; }
+
+        .table-wrap { overflow-x: auto; border-radius: 10px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.09); }
+        table { border-collapse: collapse; width: 100%; background: var(--card); font-size: 0.95rem; }
+        th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+        th { background: var(--soft); color: #1b6fc2; }
+        tr:last-child td { border-bottom: none; }
+    </style>
+</head>
+<body>
+
+<nav class="menu" aria-label="Page sections">
+    <ul>
+        <li><a href="../index.html">&larr; Portfolio</a></li>
+        <li><a href="#basics">The basics</a></li>
+        <li><a href="#overview">Home &amp; navigation</a></li>
+        <li><a href="#lifecycle">Lifecycle</a></li>
+        <li><a href="#modules">Key modules</a></li>
+        <li><a href="#variants">Customer variants</a></li>
+        <li><a href="#qa">QA scope</a></li>
+    </ul>
+</nav>
+
+<header class="hero">
+    <h1>bs one Quality</h1>
+    <p class="role">QA Project Summary</p>
+    <p class="tagline">A SharePoint Online quality management product: controlled processes and documents, approvals, regular reviews, read receipts and improvement measures.</p>
+    <div class="chips" style="justify-content:center; margin-top:16px;">
+        <span class="chip">SharePoint Online</span>
+        <span class="chip">Power Automate &amp; Teams</span>
+        <span class="chip">Generic + customer variants</span>
+    </div>
+    <div class="hero-links">
+        <a class="btn solid" href="#modules">Key modules</a>
+        <a class="btn" href="../index.html">Back to portfolio</a>
+    </div>
+</header>
+
+<div class="stats">
+    <div class="stat"><b>15</b><span>Modules</span></div>
+    <div class="stat"><b>3</b><span>Approval layers</span></div>
+    <div class="stat"><b>4</b><span>Customers (incl. Generic)</span></div>
+    <div class="stat"><b>12 mo</b><span>Default review cycle</span></div>
+</div>
+
+<section id="basics">
+    <h2>The basics: Process and Document</h2>
+    <p>Two content types sit at the heart of the product. Each has its own lifecycle, and the two lifecycles mirror each other.</p>
+    <div class="two">
+        <div class="card">
+            <h3>Process</h3>
+            <p>The <b>root content type</b>. Created through Process Creation, browsed in Process Landscape, then taken through approval, regular review, archival or deletion. A <b>Section</b> is a related content type with its own document set.</p>
+        </div>
+        <div class="card">
+            <h3>Document</h3>
+            <p>A file stored in a Process's document set, with its own <b>approval, regular review and deletion</b> lifecycle. A document can also be created from an organisational template.</p>
+        </div>
+    </div>
+</section>
+
+<section id="overview">
+    <h2>Home page and navigation</h2>
+    <div class="grid">
+        <div class="card"><h3>Quality Home</h3>
+            <p>A search box with four tabs: <b>All</b>, <b>My Processes</b>, <b>My Department Processes</b> and <b>My Documents</b>. Only <b>Approved</b> items are shown. Widgets on the right list <b>My Open Measures</b> and <b>My Open Tasks</b>.</p></div>
+        <div class="card"><h3>Process Overview (Compact)</h3>
+            <p>A compact page with an <b>All Processes &amp; Documents</b> tab and an <b>All Tasks</b> tab.</p></div>
+        <div class="card"><h3>Process Landscape</h3>
+            <p>Where a process is browsed and managed: breadcrumb, tabs, a right panel and an <b>Actions</b> menu.</p></div>
+        <div class="card"><h3>Top navigation</h3>
+            <p>Home, Process Overview (Compact), Last Process, Process Landscape, QM Handbook, Measures &amp; Tasks, Administration, Reports.</p></div>
+    </div>
+    <div class="callout"><b>QM Mode</b> is a site-level setting (<b>Process based</b> or <b>Document based</b>). It controls whether Applicable and Related Documents are shown.</div>
+</section>
+
+<section id="lifecycle">
+    <h2>Process lifecycle</h2>
+    <p>A process, and in the same way a document, moves through the same stages.</p>
+    <ol class="steps">
+        <li><b>Create</b> a Process or Section from the Actions menu, with its auto-created artifacts.</li>
+        <li><b>Approve</b> through three approval layers, using Teams approval cards and email.</li>
+        <li><b>Read receipts</b> are created automatically on approval as must-read tasks.</li>
+        <li><b>Regular review</b> starts when the Revision Date arrives (Approval Date + Review Cycle).</li>
+        <li><b>Archive</b> or <b>delete</b> the item at the end of its life.</li>
+    </ol>
+    <div class="flow" role="img" aria-label="Draft, then Approved, then Archived, or Draft then Deleted">
+        <span class="node">Draft</span><span class="arr">&rarr;</span>
+        <span class="node">Approved</span><span class="arr">&rarr;</span>
+        <span class="node">Archived</span><span class="arr">or</span>
+        <span class="node end">Deleted (Draft only)</span>
+    </div>
+    <div class="callout"><b>Comment visibility rule:</b> the comment given on an Approve or Reject Teams card must also appear in the email sent to the next recipient, as <code>User Name (Date Time): Comment text</code>.</div>
+</section>
+
+<section id="modules">
+    <h2>Key modules</h2>
+    <div class="grid">
+
+        <div class="card"><div class="tagline-row"><span class="chip">Process</span></div><h3>Process Creation</h3>
+            <p>The form to create a new Process or Section, plus the artifacts that are created automatically.</p></div>
+
+        <div class="card"><div class="tagline-row"><span class="chip">Process</span></div><h3>Process Landscape</h3>
+            <p>Browse and manage a process: breadcrumb, tabs, right panel and Actions menu.</p></div>
+
+        <div class="card"><div class="tagline-row"><span class="chip">Process</span></div><h3>Process Approval</h3>
+            <p>A <b>3-layer</b> approval workflow with Teams cards, email and Power Automate.</p></div>
+
+        <div class="card"><div class="tagline-row"><span class="chip">Process</span></div><h3>Process Regular Review</h3>
+            <p>Recurring re-review of a process, including the <b>No Version Update</b> option.</p></div>
+
+        <div class="card"><div class="tagline-row"><span class="chip">Process</span></div><h3>Process Deletion &amp; Archival</h3>
+            <p>Deletion is allowed only for <b>Draft</b> processes. Archival is allowed only for <b>Approved</b> processes.</p></div>
+
+        <div class="card"><div class="tagline-row"><span class="chip">Process</span></div><h3>Instruction Read Receipts</h3>
+            <p>Must-read tasks created on approval, with reminders. A separate <b>Training Cycle</b> (default 12 months) creates new read tasks without a new approval.</p></div>
+
+        <div class="card"><div class="tagline-row"><span class="chip green">Document</span></div><h3>Process Documents Library</h3>
+            <p>Views, columns and special document types of the library that holds a process's documents.</p></div>
+
+        <div class="card"><div class="tagline-row"><span class="chip green">Document</span></div><h3>Document Approval</h3>
+            <p>A <b>3-layer</b> approval workflow. A rejected document is reset to Draft.</p></div>
+
+        <div class="card"><div class="tagline-row"><span class="chip green">Document</span></div><h3>Document Regular Review</h3>
+            <p>Recurring re-review of a document, including <b>No Version Update</b>.</p></div>
+
+        <div class="card"><div class="tagline-row"><span class="chip green">Document</span></div><h3>Document Deletion</h3>
+            <p>A <b>single-layer</b> deletion approval with a mandatory comment.</p></div>
+
+        <div class="card"><div class="tagline-row"><span class="chip green">Document</span></div><h3>Create From Template</h3>
+            <p>Create a new document from an organisational template.</p></div>
+
+        <div class="card"><div class="tagline-row"><span class="chip">Improvement</span></div><h3>Measure Management</h3>
+            <p>Create measures (quality, compliance or risk actions), optionally linked to a process, with notifications, reminders and the <b>My Open Measures</b> widget.</p></div>
+
+        <div class="card"><div class="tagline-row"><span class="chip">Home</span></div><h3>Homepage &amp; Compact View</h3>
+            <p>The Quality Home page and the Process Overview (Compact) page, with their tabs, search and filters.</p></div>
+
+        <div class="card"><div class="tagline-row"><span class="chip">Admin</span></div><h3>User Verification</h3>
+            <p>A <b>monthly</b> check that the user fields on processes and documents are still valid, using Azure Active Directory.</p></div>
+
+        <div class="card"><div class="tagline-row"><span class="chip red">One customer only</span></div><h3>SGU Documents Library</h3>
+            <p>A separate library for operating instructions and safety data sheets, with two extra Home page tabs. Available for <b>one customer only</b>.</p></div>
+
+    </div>
+</section>
+
+<section id="variants">
+    <h2>Roles and customer variants</h2>
+    <div class="two">
+        <div class="card"><h3>Roles</h3>
+            <p>Visitor, <b>QM Authors</b>, <b>QM Owners</b>, <b>QM Approvers</b>, <b>QM Managers</b> and <b>QM Executive Management</b>. Each process also has its own roles: Author, Process Owner, Process Deputy, Functional Review, Management Approval and Responsible.</p></div>
+        <div class="card"><h3>Customer variants</h3>
+            <p>The <b>Generic</b> (default) behaviour is documented once. Each named customer is documented only where it differs from Generic, for example one customer's own Home page tab set.</p></div>
+    </div>
+    <div class="callout warn"><b>To be confirmed:</b> which customer uses a Document-only flow instead of a Process flow, and what the QM Handbook navigation item does.</div>
+</section>
+
+<section id="qa">
+    <h2>QA scope</h2>
+    <div class="table-wrap">
+        <table>
+            <tr><th style="width:30%">Area</th><th>What is covered</th></tr>
+            <tr><td>Manual testing</td><td>Test cases written from Azure DevOps user stories, with smoke and regression suites.</td></tr>
+            <tr><td>Test management</td><td>A Master Test Plan in Azure DevOps with a Generic suite, covering Home page, approvals, reviews, read receipts, measures and customer-specific scenarios.</td></tr>
+            <tr><td>Knowledge base</td><td>A structured QA knowledge base with one page per module and per customer override, used with Claude for test generation, documentation and product Q&amp;A.</td></tr>
+        </table>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2026 Dharmesh Katariya | QA Portfolio &nbsp;|&nbsp; <a href="../index.html" style="color:#fff">Back to portfolio</a></p>
+</footer>
+
+</body>
+</html>
