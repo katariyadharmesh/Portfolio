@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>bs one: uplift | QA Project Summary</title>
+    <meta name="description" content="A short QA project summary of bs one: uplift, a Windows desktop app delivered as SaaS for activities, time tracking and effort logging, with its companion Admin web app: layout, lifecycle, key modules and QA scope.">
+    <!-- Same stylesheet as the portfolio home page, so both pages share one look -->
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        /* Only what this page needs on top of the shared portfolio style */
+        .two { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+        .chip.red { background: #fdecea; color: #b3261e; }
+        .tagline-row { margin-bottom: 8px; }
+        code { background: var(--soft); padding: 1px 6px; border-radius: 4px; font-size: 0.9em; }
+
+        .callout { background: var(--soft); border-left: 4px solid var(--blue); padding: 14px 18px; border-radius: 6px; margin: 14px 0; }
+        .callout.warn { background: #fff6e0; border-left-color: #d89b00; }
+
+        .steps { counter-reset: s; list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+        .steps li { counter-increment: s; background: var(--card); border-radius: 10px; padding: 16px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.09); font-size: 0.93rem; margin: 0; }
+        .steps li::before {
+            content: counter(s);
+            display: flex; align-items: center; justify-content: center;
+            width: 28px; height: 28px; margin-bottom: 8px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--blue), var(--cyan));
+            color: #fff; font-weight: bold; font-size: 0.9rem;
+        }
+
+        .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0; }
+        .node { background: var(--card); border: 2px solid var(--blue); border-radius: 8px; padding: 7px 14px; font-size: 0.9rem; font-weight: 600; }
+        .node.end { border-color: #b3261e; color: #b3261e; }
+        .arr { color: var(--blue); font-weight: bold; }
+
+        .table-wrap { overflow-x: auto; border-radius: 10px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.09); }
+        table { border-collapse: collapse; width: 100%; background: var(--card); font-size: 0.95rem; }
+        th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+        th { background: var(--soft); color: #1b6fc2; }
+        tr:last-child td { border-bottom: none; }
+    </style>
+</head>
+<body>
+
+<nav class="menu" aria-label="Page sections">
+    <ul>
+        <li><a href="../index.html">&larr; Portfolio</a></li>
+        <li><a href="#basics">The basics</a></li>
+        <li><a href="#overview">App &amp; navigation</a></li>
+        <li><a href="#lifecycle">Lifecycle</a></li>
+        <li><a href="#modules">Key modules</a></li>
+        <li><a href="#variants">People &amp; variants</a></li>
+        <li><a href="#qa">QA scope</a></li>
+        <li><a href="#tbc">To be confirmed</a></li>
+    </ul>
+</nav>
+
+<header class="hero">
+    <h1>bs one: uplift</h1>
+    <p class="role">QA Project Summary</p>
+    <p class="tagline">A Windows desktop application delivered as SaaS that brings a user's day — activities, time tracking and effort logging — together from several connected sources, backed by a companion Admin web app for tenant configuration, master data and reporting.</p>
+    <div class="chips" style="justify-content:center; margin-top:16px;">
+        <span class="chip">Windows desktop app (SaaS)</span>
+        <span class="chip">Azure DevOps &middot; Outlook &middot; SharePoint &middot; Planner &middot; To Do</span>
+        <span class="chip">EN / DE localisation</span>
+        <span class="chip">Companion Admin web app</span>
+    </div>
+    <div class="hero-links">
+        <a class="btn solid" href="#modules">Key modules</a>
+        <a class="btn" href="../index.html">Back to portfolio</a>
+    </div>
+</header>
+
+<div class="stats">
+    <div class="stat"><b>22</b><span>Desktop app modules</span></div>
+    <div class="stat"><b>8</b><span>Admin Masters pages</span></div>
+    <div class="stat"><b>6</b><span>Work package statuses</span></div>
+    <div class="stat"><b>5</b><span>Confirmed sync patterns</span></div>
+</div>
+
+<section id="basics">
+    <h2>The basics: Activity and Effort</h2>
+    <p>Two main objects sit at the heart of the Desktop app. An Activity is the thing to do; an Effort is the time logged against it.</p>
+    <div class="two">
+        <div class="card">
+            <h3>Activity</h3>
+            <p>A task-like record created by hand from the <b>New activity…</b> bar (Unplanned, Planner or To Do) or synced automatically from a connected source. It is organised on <b>My Day</b> by due date, can be pinned, tracked, sent to <b>Do this Later</b> or marked as done, and a completed, synced activity can optionally write that change back to its source.</p>
+        </div>
+        <div class="card">
+            <h3>Effort</h3>
+            <p>A time entry logged under an expanded activity, created by starting and stopping tracking or added by hand. Each effort carries a date, duration, Activity Type and Work Package, and — only when its activity type maps to Billable — a <b>Billing</b> section with a Billing Type and, for a downward correction, a Correction Type and Remarks.</p>
+        </div>
+    </div>
+</section>
+
+<section id="overview">
+    <h2>App and navigation</h2>
+    <div class="grid">
+        <div class="card"><h3>My Day</h3>
+            <p>The default post-login screen: <b>Pinned</b>, <b>Due Today</b> and <b>Activities</b> sections in that order, plus a collapsed, today-only <b>Completed Activities</b> section. A header refresh icon and a Daily effort indicator (hover pop-up and a click-through summary pane) sit above the list.</p></div>
+        <div class="card"><h3>Activity Hub</h3>
+            <p>A drawer of source activities not yet on My Day, with per-source Settings toggles, a shared filter popup and search, and an <b>Add to My Day</b> action on each row.</p></div>
+        <div class="card"><h3>Settings</h3>
+            <p>Opens from a dedicated Settings icon at the bottom-left corner of the app: language, the enabled sources (DevOps, Outlook, Planner, SharePoint, To Do, Project for Web) and activity rules.</p></div>
+        <div class="card"><h3>Row context menu</h3>
+            <p>Open in browser, <b>Open in app</b> (To Do only), <b>Copy link</b> (only with a reference URL), Do this Later, Pin and Delete. Do this Later and Delete are hidden for a completed activity and while it is being tracked.</p></div>
+    </div>
+    <div class="callout"><b>Missing entries:</b> an activity with no Activity Type or Work Package is accepted silently — a symbol on the row, never a dialog. The interface is available in English and German.</div>
+</section>
+
+<section id="lifecycle">
+    <h2>Activity and work package lifecycle</h2>
+    <p>An activity moves from creation to completion in five steps.</p>
+    <ol class="steps">
+        <li><b>Create</b> manually from the New activity bar, or automatically from a connected source.</li>
+        <li><b>Plan</b> it with an Activity Type and Work Package, plus optional planned hours and a due date.</li>
+        <li><b>Track</b> time on it from any entry point; only one activity tracks at a time, enforced across devices.</li>
+        <li><b>Organise</b> it — pin it, add it to My Day, filter or search for it, or send it to Do this Later.</li>
+        <li><b>Complete</b> it; a synced activity can optionally write the change back to its source.</li>
+    </ol>
+    <div class="flow" role="img" aria-label="New activity, then Due Today, then Activities, then Completed">
+        <span class="node">New activity</span><span class="arr">&rarr;</span>
+        <span class="node">Due Today</span><span class="arr">&rarr;</span>
+        <span class="node">Activities</span><span class="arr">&rarr;</span>
+        <span class="node end">Completed</span>
+    </div>
+    <div class="callout"><b>Reopening:</b> a completed activity is reactivated from the filled check icon itself — there is no separate Undo button, and reactivating never touches the source.</div>
+    <p>A work package, managed in the Admin app, follows its own six-value status.</p>
+    <div class="flow" role="img" aria-label="New, then Estimation Required, then Estimated, then Request Approved, then Implemented, then Done">
+        <span class="node">New</span><span class="arr">&rarr;</span>
+        <span class="node">Estimation Required</span><span class="arr">&rarr;</span>
+        <span class="node">Estimated</span><span class="arr">&rarr;</span>
+        <span class="node">Request Approved</span><span class="arr">&rarr;</span>
+        <span class="node">Implemented</span><span class="arr">&rarr;</span>
+        <span class="node end">Done</span>
+    </div>
+</section>
+
+<section id="modules">
+    <h2>Key modules</h2>
+    <div class="grid">
+
+        <div class="card"><div class="tagline-row"><span class="chip">Desktop app</span></div><h3>My Day</h3>
+            <p>The landing screen and its sections — Pinned, Due Today, Activities and Completed Activities — plus the Daily effort indicator.</p></div>
+
+        <div class="card"><div class="tagline-row"><span class="chip">Desktop app</span></div><h3>Activity Hub</h3>
+            <p>Source activities not yet on My Day, grouped and filtered by source, with per-user source toggles and a one-click Add to My Day.</p></div>
+
+        <div class="card"><div class="tagline-row"><span class="chip">Desktop app</span></div><h3>Start / Stop Activity</h3>
+            <p>Time tracking from every entry point, one activity at a time, with live per-activity and daily totals and a planned-effort-exceeded notification.</p></div>
+
+        <div class="card"><div class="tagline-row"><span class="chip">Desktop app</span></div><h3>Work Package selection</h3>
+            <p>Only leaf work packages are selectable from a capped, searchable dropdown; an already-selected package that becomes invalid stays visible in red.</p></div>
+
+        <div class="card"><div class="tagline-row"><span class="chip">Desktop app</span></div><h3>Efforts and billing</h3>
+            <p>Add and edit effort side panes with activity defaults, and a Billing section — Billing Type, and a Correction Type and Remarks for any downward correction.</p></div>
+
+        <div class="card"><div class="tagline-row"><span class="chip">Desktop app</span></div><h3>Timeline</h3>
+            <p>An Activity tab of drag-and-drop blockers written back to Outlook, and an Effort tab of today's logged time, each on its own view.</p></div>
+
+        <div class="card"><div class="tagline-row"><span class="chip">Desktop app</span></div><h3>Offline mode</h3>
+            <p>Confirmed for a bounded set of activity, effort, timeline, tracking and clock-in/out scenarios, with cache-dependent read access elsewhere.</p></div>
+
+        <div class="card"><div class="tagline-row"><span class="chip green">Admin app</span></div><h3>Masters</h3>
+            <p>Eight master-data pages — Legal Entities, Accounts, Projects, Work Packages, Activity Types, Users, Roles &amp; Permissions and Teams — each combining admin-entered records with one of several confirmed synchronisation patterns.</p></div>
+
+        <div class="card"><div class="tagline-row"><span class="chip green">Admin app</span></div><h3>Invoices, Efforts &amp; Weekly Summary</h3>
+            <p>An inline-grid CRUD pattern for invoice numbers, logged efforts and calendar-week summaries, with filters, bulk-apply actions and conditional highlighting.</p></div>
+
+        <div class="card"><div class="tagline-row"><span class="chip green">Admin app</span></div><h3>Configuration</h3>
+            <p>Tenant-wide settings — working times and capacity, source integrations, public holidays and absence defaults — that drive the Desktop app's own behaviour.</p></div>
+
+    </div>
+</section>
+
+<section id="variants">
+    <h2>People and customer variants</h2>
+    <div class="two">
+        <div class="card"><h3>Who uses it</h3>
+            <p>End users work in the Desktop app, tracking and completing their own activities and efforts. A manager reviews team efforts and billing details in the Admin app. Three fixed roles — <b>Admin</b>, <b>Member</b> and <b>Service User</b> — gate sign-in to both the Desktop app and the Admin web app; only Admin reaches the Admin site.</p></div>
+        <div class="card"><h3>Customer variants</h3>
+            <p>No customer-specific functional variant is confirmed for this product. What differs per tenant is configuration — the sources enabled, auto-refresh intervals, work package hierarchy and capacity, and the absence defaults — not the underlying behaviour, which is generic across tenants.</p></div>
+    </div>
+</section>
+
+<section id="qa">
+    <h2>QA scope</h2>
+    <div class="table-wrap">
+        <table>
+            <tr><th style="width:30%">Area</th><th>What is covered</th></tr>
+            <tr><td>Manual testing</td><td>Manual test cases written per module from Azure DevOps Features, Stories and Bugs, tracked through Ready / Design / Closed states as functionality is implemented or deprecated, across the Desktop app's modules and the Admin app's Masters, Invoices, Efforts, Weekly Summary and Configuration pages.</td></tr>
+            <tr><td>Test management</td><td>Test cases are authored directly in Azure DevOps as Test Case work items, linked back to the Feature, Product Backlog Item or User Story they verify, with shared test steps reused across suites for repeated procedures such as signing in.</td></tr>
+            <tr><td>Knowledge base</td><td>A structured, module-by-module QA knowledge base — product behaviour, known issues and test-case actions — used for test generation, regression planning, impacted-area analysis and documentation.</td></tr>
+            <tr><td>Desktop-specific: offline behaviour</td><td>In scope for a confirmed, bounded set of stories — manual activity changes, source activities, efforts, timeline blockers, start/stop tracking and clock in/out — with cache-dependent read access elsewhere in the app.</td></tr>
+        </table>
+    </div>
+</section>
+
+<section id="tbc">
+    <h2>To be confirmed</h2>
+    <div class="callout warn"><b>To be confirmed:</b> whether dedicated automation or CI/CD testing is in place for this product; the exact formula behind the Gantt chart's completion percentage; the relationship between the Gantt chart's entry point and the confirmed Admin site host; full confirmation of sort-cycle and actions-menu behaviour across every Admin Masters page; the exact scope of duplicate-name uniqueness checks on synced master records; and whether any customer-specific functional variant exists beyond the tenant configuration differences noted above.</div>
+</section>
+
+<footer>
+    <p>&copy; 2026 Dharmesh Katariya | QA Portfolio &nbsp;|&nbsp; <a href="../index.html" style="color:#fff">Back to portfolio</a></p>
+</footer>
+
+</body>
+</html>
