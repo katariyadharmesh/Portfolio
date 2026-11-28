@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>bs one: portal | QA Project Summary</title>
+    <meta name="description" content="A short project summary of bs one: portal, a SharePoint / Microsoft 365 intranet portal built around News and Content pages: overall elements, News lifecycle, key modules, administration and security groups.">
+    <!-- Same stylesheet as the portfolio home page, so both pages share one look -->
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        /* Only what this page needs on top of the shared portfolio style */
+        .two { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+        .chip.red { background: #fdecea; color: #b3261e; }
+        .tagline-row { margin-bottom: 8px; }
+        code { background: var(--soft); padding: 1px 6px; border-radius: 4px; font-size: 0.9em; }
+
+        .callout { background: var(--soft); border-left: 4px solid var(--blue); padding: 14px 18px; border-radius: 6px; margin: 14px 0; }
+        .callout.warn { background: #fff6e0; border-left-color: #d89b00; }
+
+        .steps { counter-reset: s; list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+        .steps li { counter-increment: s; background: var(--card); border-radius: 10px; padding: 16px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.09); font-size: 0.93rem; margin: 0; }
+        .steps li::before {
+            content: counter(s);
+            display: flex; align-items: center; justify-content: center;
+            width: 28px; height: 28px; margin-bottom: 8px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--blue), var(--cyan));
+            color: #fff; font-weight: bold; font-size: 0.9rem;
+        }
+
+        .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0; }
+        .node { background: var(--card); border: 2px solid var(--blue); border-radius: 8px; padding: 7px 14px; font-size: 0.9rem; font-weight: 600; }
+        .node.end { border-color: #b3261e; color: #b3261e; }
+        .arr { color: var(--blue); font-weight: bold; }
+
+        .table-wrap { overflow-x: auto; border-radius: 10px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.09); }
+        table { border-collapse: collapse; width: 100%; background: var(--card); font-size: 0.95rem; }
+        th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+        th { background: var(--soft); color: #1b6fc2; }
+        tr:last-child td { border-bottom: none; }
+    </style>
+</head>
+<body>
+
+<nav class="menu" aria-label="Page sections">
+    <ul>
+        <li><a href="../index.html">&larr; Portfolio</a></li>
+        <li><a href="#basics">The basics</a></li>
+        <li><a href="#overview">Overall elements</a></li>
+        <li><a href="#lifecycle">News lifecycle</a></li>
+        <li><a href="#modules">Key modules</a></li>
+        <li><a href="#security">Security</a></li>
+        <li><a href="#tbc">To be confirmed</a></li>
+    </ul>
+</nav>
+
+<header class="hero">
+    <h1>bs one: portal</h1>
+    <p class="role">QA Project Summary</p>
+    <p class="tagline">A SharePoint / Microsoft 365 intranet portal for an organisation, built around News and Content pages, with department, location and topic sites, a launcher for all bs one apps, and an admin area.</p>
+    <div class="chips" style="justify-content:center; margin-top:16px;">
+        <span class="chip">SharePoint</span>
+        <span class="chip">Microsoft 365</span>
+        <span class="chip">News &amp; Content pages</span>
+        <span class="chip">Multi-language pages</span>
+    </div>
+    <div class="hero-links">
+        <a class="btn solid" href="#modules">Key modules</a>
+        <a class="btn" href="../index.html">Back to portfolio</a>
+    </div>
+</header>
+
+<div class="stats">
+    <div class="stat"><b>5</b><span>Portal areas</span></div>
+    <div class="stat"><b>5</b><span>Information channels</span></div>
+    <div class="stat"><b>3</b><span>Admin lists</span></div>
+    <div class="stat"><b>5</b><span>Security group types</span></div>
+</div>
+
+<section id="basics">
+    <h2>The basics: News and Content page</h2>
+    <p>Two kinds of page carry the information in the portal. News is the central element; Content pages hold the information employees need on a topic.</p>
+    <div class="two">
+        <div class="card">
+            <h3>News</h3>
+            <p>The <b>central element</b> of the portal. An author creates a News article from the <b>Actions</b> icon in the Launcher using <b>Add News</b>, picks a template that sets the layout, and fills in the details: author, information topics, article date and end date, teaser text, content and <b>information channels</b>. Readers can like, comment on and bookmark it.</p>
+        </div>
+        <div class="card">
+            <h3>Content page</h3>
+            <p>A page that shares information on a topic within the organisation. It is created from the <b>New</b> menu on the Portal, Department, Location or Topic site, from the <b>Content-Default</b> template. It carries a title, author, teaser, content, topic, channel, post type and tags, and can be saved as a <b>draft</b> or <b>published</b>.</p>
+        </div>
+    </div>
+</section>
+
+<section id="overview">
+    <h2>Overall elements</h2>
+    <div class="grid">
+        <div class="card"><h3>Global navigation</h3>
+            <p>Available on all portal sites, including department, location and topic sites. It gives access to those sites and to the information pages. Clicking the organisation logo in the Microsoft 365 top bar goes to the Portal site.</p></div>
+        <div class="card"><h3>Launcher</h3>
+            <p>A navigation on the left side of the screen with all built-in apps and modules. It is available throughout SharePoint, so users move between apps without losing their place.</p></div>
+        <div class="card"><h3>Launchpad</h3>
+            <p>Opened with the three dots in the Launcher. It lists the additional apps grouped in categories, and users can search for an app.</p></div>
+        <div class="card"><h3>Notifications</h3>
+            <p>An icon at the top right of the top bar shows important updates for all users, with the activity details, its duration and the date of the next update.</p></div>
+        <div class="card"><h3>Time zones</h3>
+            <p>Shows the world time for the locations configured by an admin.</p></div>
+        <div class="card"><h3>Bookmarks</h3>
+            <p>News bookmarked with the social bar appears under <b>My Bookmarks</b>, reached from the Launchpad.</p></div>
+    </div>
+    <div class="callout">Users with <b>Members</b> access or more can edit the navigation links from the Portal site.</div>
+</section>
+
+<section id="lifecycle">
+    <h2>News lifecycle</h2>
+    <p>A News article moves from creation to removal in five steps.</p>
+    <ol class="steps">
+        <li><b>Create</b> it from the Actions icon with <b>Add News</b>: a title and a template are mandatory, then <b>Save</b>.</li>
+        <li><b>Describe</b> it: author, information topics, article and end date, teaser, content and information channels.</li>
+        <li><b>Publish</b> it with the <b>Post News</b> button once the details are filled.</li>
+        <li><b>Engage</b>: readers like, comment, reply and bookmark; related articles show by topic.</li>
+        <li><b>Edit or translate</b> it: <b>Update news</b> saves a change, <b>Discard changes</b> returns to the saved version.</li>
+    </ol>
+    <div class="flow" role="img" aria-label="News created, then details added, then posted, then removed on the end date">
+        <span class="node">News created</span><span class="arr">&rarr;</span>
+        <span class="node">Details added</span><span class="arr">&rarr;</span>
+        <span class="node">Posted</span><span class="arr">&rarr;</span>
+        <span class="node end">Removed on the End date</span>
+    </div>
+    <div class="callout"><b>Where a News article shows</b> depends on its information channels: <b>Top News</b> (Portal homepage carousel), <b>Mobile</b> (companion mobile app), <b>Corporate</b> (Corporate News on the homepage), <b>Department</b> (Department homepage) and <b>Bulletin board screen</b> (with its own section, image source, start and end dates and short content).</div>
+    <p>A translated page follows the page it came from.</p>
+    <div class="flow" role="img" aria-label="Page in base language, then translation created as a draft, then edited, then published">
+        <span class="node">Page in base language</span><span class="arr">&rarr;</span>
+        <span class="node">Translation created as draft</span><span class="arr">&rarr;</span>
+        <span class="node">Content translated</span><span class="arr">&rarr;</span>
+        <span class="node">Published</span>
+    </div>
+</section>
+
+<section id="modules">
+    <h2>Key modules</h2>
+    <div class="grid">
+
+        <div class="card"><div class="tagline-row"><span class="chip">Portal</span></div><h3>News</h3>
+            <p>Create, edit and publish News with templates, topics, channels and an automatic end date. Social features: like, comment (with likes and replies) and bookmark, plus related articles.</p></div>
+
+        <div class="card"><div class="tagline-row"><span class="chip">Portal</span></div><h3>Content pages</h3>
+            <p>Pages created from the Content-Default template on the Portal, Department, Location or Topic sites. They show related documents of the site by information topic, the responsible employee, tags and additional links.</p></div>
+
+        <div class="card"><div class="tagline-row"><span class="chip">Portal</span></div><h3>Page translation</h3>
+            <p>Uses the SharePoint translation feature. The Translation panel lists the site's languages with a <b>Create</b> link for each, or <b>Create for remaining languages</b> to do all at once. Users see the page in their own language.</p></div>
+
+        <div class="card"><div class="tagline-row"><span class="chip">Portal</span></div><h3>Information pages</h3>
+            <p>The homepage shows Top News as a carousel, global, location and department News, employees absent today (only with the absence module configured), weather and upcoming events. <b>All News</b> opens a search center with filters.</p></div>
+
+        <div class="card"><div class="tagline-row"><span class="chip">Portal</span></div><h3>Department sites</h3>
+            <p>Each department introduces itself with an introduction text, its own News, its employees and recent documents. Department News is created from the Actions menu in the Launcher.</p></div>
+
+        <div class="card"><div class="tagline-row"><span class="chip green">Administration</span></div><h3>bs one: administration</h3>
+            <p>The admin area, reached from the Launchpad. Only owners of the Admin site see the link. Its homepage links to the data and configuration lists.</p></div>
+
+        <div class="card"><div class="tagline-row"><span class="chip green">Administration</span></div><h3>Notification</h3>
+            <p>A list of notifications with title, description, start and end date and next update date. <b>Status</b> is Information, Warning or Failure. The <b>Active</b> flag is Yes, No or Auto (by start and end date). Notifications can be sorted and marked as Top Notification.</p></div>
+
+        <div class="card"><div class="tagline-row"><span class="chip green">Administration</span></div><h3>Launcher</h3>
+            <p>A list of launcher items: title, tooltip, titles per language (JSON), category, URL, icon source and name, open in the same or a new tab, order and panel width. A <b>Pinned Item</b> category is always visible.</p></div>
+
+        <div class="card"><div class="tagline-row"><span class="chip green">Administration</span></div><h3>Location details</h3>
+            <p>Locations for the time zone and weather areas. Each has a name, a WOEID for weather, a time zone, and an order for showing it in the Time zone and Weather areas. No order value hides it from that area.</p></div>
+
+    </div>
+</section>
+
+<section id="security">
+    <h2>Security</h2>
+    <p>Permissions for the bs one apps are managed with security groups, either assigned (members added by hand) or dynamic (members set by rules).</p>
+    <div class="table-wrap">
+        <table>
+            <tr><th style="width:34%">Security group</th><th style="width:14%">Type</th><th>Purpose</th></tr>
+            <tr><td>Administrators</td><td>Assigned</td><td>Administrators of all bs one apps and sites.</td></tr>
+            <tr><td>All Employees</td><td>Dynamic</td><td>All employees except guest users. Visitors of all public sites: Portal, Department, Location and Topic.</td></tr>
+            <tr><td>Portal Owners</td><td>Assigned</td><td>Owners of the Portal, Department, Location or Topic sites.</td></tr>
+            <tr><td>Portal Authors</td><td>Assigned</td><td>Authors of the Portal, Department, Location or Topic sites.</td></tr>
+            <tr><td>Department Members and Location Members</td><td>Dynamic</td><td>Employees whose department or location matches. They are the authors of that department's or location's sites.</td></tr>
+        </table>
+    </div>
+</section>
+
+<section id="tbc">
+    <h2>To be confirmed</h2>
+    <div class="callout warn"><b>To be confirmed:</b> the QA scope for this product (manual test coverage, test management and any automation); which customer variants exist; how the companion mobile app, the absence module and the bulletin board screens are covered; and how a News article behaves before it is posted, since the user guideline describes the Post News button but not a separate draft state.</div>
+</section>
+
+<footer>
+    <p>&copy; 2026 Dharmesh Katariya | QA Portfolio &nbsp;|&nbsp; <a href="../index.html" style="color:#fff">Back to portfolio</a></p>
+</footer>
+
+</body>
+</html>
