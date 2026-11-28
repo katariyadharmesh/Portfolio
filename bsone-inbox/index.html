@@ -49,7 +49,6 @@
         <li><a href="#invoices">Supplier invoices</a></li>
         <li><a href="#approval">Invoice approval</a></li>
         <li><a href="#qa">QA scope</a></li>
-        <li><a href="#tbc">To be confirmed</a></li>
     </ul>
 </nav>
 
@@ -175,6 +174,7 @@
         <span class="node">Payment approved</span>
     </div>
     <div class="callout">When the payment is approved, the invoice status is set to <b>Payment Approved</b>.</div>
+    <div class="callout"><b>If the invoice is rejected:</b> when the dispatcher marks an invoice as incorrect, or the responsible user rejects it, the supplier gets an email that a <b>correction is required</b>. When the responsible user rejects it, the dispatcher group also gets an email that the approval was not given. A rejected payment sets its own status.</div>
 
     <div class="table-wrap">
         <table>
@@ -191,19 +191,14 @@
     <div class="table-wrap">
         <table>
             <tr><th style="width:30%">Area</th><th>What is covered</th></tr>
-            <tr><td>Manual testing</td><td>Manual testing of the features described in the user guideline: sorting of customer and supplier emails, order and invoice entries, PDF data extraction, assignment of customers and suppliers, the New Orders and New Invoices pages with the PDF viewer, the order and invoice views, and the invoice approval process.</td></tr>
-            <tr><td>Test case management</td><td>Test cases are created and maintained for the features of the product.</td></tr>
+            <tr><td>Manual testing</td><td>Manual testing of the features described in the user guideline: sorting of customer and supplier emails, order and invoice entries, PDF data extraction, assignment of customers and suppliers, the New Orders and New Invoices pages with the PDF viewer, the order and invoice views, and the invoice approval process. Email scenarios are tested by sending test emails to the separate orders and invoices mailboxes: one PDF, several PDFs, another file type, no attachment, no subject or body, and a file name that already exists. The tests also check that the processed email is moved to its folder, and that a customer or supplier is set only when the sender's domain is in the admin list. Labels and email texts are tested in English and German.</td></tr>
+            <tr><td>Test case management</td><td>Test cases are created and maintained in an Azure DevOps test plan, with one suite per user story: 11 suites and 129 test cases in all, written for manual execution.</td></tr>
             <tr><td>Bug lifecycle</td><td>Defects are handled through their whole lifecycle: reported, followed up with the development team, retested after the fix and closed.</td></tr>
             <tr><td>Communication with stakeholders</td><td>Testing progress, defects and risks are communicated to the stakeholders.</td></tr>
             <tr><td>Test management</td><td>Testing is planned and tracked per feature area, so each part of the product can be tested and re-tested on its own.</td></tr>
             <tr><td>Documentation</td><td>The user guideline for bs one: Inbox is the functional reference for the features and their expected behaviour.</td></tr>
         </table>
     </div>
-</section>
-
-<section id="tbc">
-    <h2>To be confirmed</h2>
-    <div class="callout warn"><b>To be confirmed:</b> how the email receiving and the PDF data extraction are tested; whether any automation or CI/CD testing is in place; whether any customer variants exist; and what happens when an invoice is rejected, since the user guideline describes approval but not the rejection path.</div>
 </section>
 
 <footer>
