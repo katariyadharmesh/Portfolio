@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>bs one HelpDesk and Asset Management | QA Project Summary</title>
+    <meta name="description" content="A short QA project summary of bs one HelpDesk and Asset Management, a SharePoint-based product for tracking IT assets and handling email-driven support tickets: site layout, lifecycles, key modules and customer variants.">
+    <!-- Same stylesheet as the portfolio home page, so both pages share one look -->
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        /* Only what this page needs on top of the shared portfolio style */
+        .two { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+        .chip.red { background: #fdecea; color: #b3261e; }
+        .tagline-row { margin-bottom: 8px; }
+        code { background: var(--soft); padding: 1px 6px; border-radius: 4px; font-size: 0.9em; }
+
+        .callout { background: var(--soft); border-left: 4px solid var(--blue); padding: 14px 18px; border-radius: 6px; margin: 14px 0; }
+        .callout.warn { background: #fff6e0; border-left-color: #d89b00; }
+
+        .steps { counter-reset: s; list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+        .steps li { counter-increment: s; background: var(--card); border-radius: 10px; padding: 16px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.09); font-size: 0.93rem; margin: 0; }
+        .steps li::before {
+            content: counter(s);
+            display: flex; align-items: center; justify-content: center;
+            width: 28px; height: 28px; margin-bottom: 8px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--blue), var(--cyan));
+            color: #fff; font-weight: bold; font-size: 0.9rem;
+        }
+
+        .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0; }
+        .node { background: var(--card); border: 2px solid var(--blue); border-radius: 8px; padding: 7px 14px; font-size: 0.9rem; font-weight: 600; }
+        .node.end { border-color: #b3261e; color: #b3261e; }
+        .arr { color: var(--blue); font-weight: bold; }
+
+        .table-wrap { overflow-x: auto; border-radius: 10px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.09); }
+        table { border-collapse: collapse; width: 100%; background: var(--card); font-size: 0.95rem; }
+        th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+        th { background: var(--soft); color: #1b6fc2; }
+        tr:last-child td { border-bottom: none; }
+    </style>
+</head>
+<body>
+
+<nav class="menu" aria-label="Page sections">
+    <ul>
+        <li><a href="../index.html">&larr; Portfolio</a></li>
+        <li><a href="#basics">The basics</a></li>
+        <li><a href="#overview">Site &amp; navigation</a></li>
+        <li><a href="#lifecycle">Lifecycle</a></li>
+        <li><a href="#modules">Key modules</a></li>
+        <li><a href="#variants">Customer variants</a></li>
+        <li><a href="#qa">QA scope</a></li>
+        <li><a href="#tbc">To be confirmed</a></li>
+    </ul>
+</nav>
+
+<header class="hero">
+    <h1>bs one HelpDesk and Asset Management</h1>
+    <p class="role">QA Project Summary</p>
+    <p class="tagline">A SharePoint-based product for IT teams: a register of IT assets that can be kept in sync with Microsoft Intune, and a support ticket module where every ticket is created automatically from an incoming email.</p>
+    <div class="chips" style="justify-content:center; margin-top:16px;">
+        <span class="chip">SharePoint</span>
+        <span class="chip">Microsoft Intune &amp; shared mailboxes</span>
+        <span class="chip">Generic + customer variants</span>
+    </div>
+    <div class="hero-links">
+        <a class="btn solid" href="#modules">Key modules</a>
+        <a class="btn" href="../index.html">Back to portfolio</a>
+    </div>
+</header>
+
+<div class="stats">
+    <div class="stat"><b>3</b><span>Modules</span></div>
+    <div class="stat"><b>6</b><span>Ticket statuses</span></div>
+    <div class="stat"><b>5</b><span>Notification events</span></div>
+    <div class="stat"><b>2</b><span>Customers (incl. Generic)</span></div>
+</div>
+
+<section id="basics">
+    <h2>The basics: Asset and Support Ticket</h2>
+    <p>Two main objects sit at the heart of the product. Each has its own lifecycle, and both use the same dialog form and right panel pattern.</p>
+    <div class="two">
+        <div class="card">
+            <h3>Asset</h3>
+            <p>A record for an IT asset such as a laptop, mobile device, network equipment or software licence. It is created by hand from the <b>Actions</b> panel or automatically by a scheduled <b>Intune sync</b>. Each asset gets its own document set and a matching term. Assets are <b>never deleted</b>: a removed device is marked <b>Disposed</b>.</p>
+        </div>
+        <div class="card">
+            <h3>Support Ticket</h3>
+            <p>A support request that <b>cannot be created manually</b>. It exists only because a requester emailed a shared support mailbox. An agent then works it through the form, with linked tasks, internal notes and a two-way email conversation with the requester.</p>
+        </div>
+    </div>
+</section>
+
+<section id="overview">
+    <h2>Site and navigation</h2>
+    <div class="grid">
+        <div class="card"><h3>Left navigation</h3>
+            <p>Home, Assets, Support Tickets, Documents, Recycle bin and Edit navigation. An <b>Actions</b> icon opens the Add Asset dialog.</p></div>
+        <div class="card"><h3>Add / Edit form</h3>
+            <p>Records open in a dialog with collapsible sections. Assets: Identification, Assignment, Location, Hardware, Software, License Information, Lifecycle. Tickets: Identification, Request details, Assignment, Planning, Output, Classification.</p></div>
+        <div class="card"><h3>Right panel</h3>
+            <p>Shown next to an open record: Additional Information, Connections and created / modified details. Assets add their documents; tickets add <b>Related Tickets</b>, <b>Tasks</b> and <b>Documents</b>.</p></div>
+        <div class="card"><h3>Comments on a ticket</h3>
+            <p>Below the form: <b>Private Comments</b> for internal notes and <b>Public Comments</b> for the email conversation with the requester.</p></div>
+    </div>
+    <div class="callout"><b>Field Priority</b> controls the asset form: Priority 1 fields are always shown, Priority 2 fields (mostly device details filled by the Intune sync) stay hidden until enabled. The whole interface is available in English and German.</div>
+</section>
+
+<section id="lifecycle">
+    <h2>Ticket and asset lifecycle</h2>
+    <p>A ticket moves from an incoming email to a resolved request in five steps.</p>
+    <ol class="steps">
+        <li><b>Create</b> automatically when a requester emails a shared support mailbox. There is no manual creation.</li>
+        <li><b>Triage</b> by an agent: set Priority, Bucket, Due Date and Assigned To.</li>
+        <li><b>Communicate</b> in Public Comments. Email replies are matched to the ticket by its key in the subject.</li>
+        <li><b>Notify</b> the requester and agent on five events, such as assignment and resolution.</li>
+        <li><b>Resolve and close</b>: Resolved needs a Resolved Date and Output, Closed needs a Closed Date.</li>
+    </ol>
+    <div class="flow" role="img" aria-label="New, then In Progress, then Resolved, then Closed">
+        <span class="node">New</span><span class="arr">&rarr;</span>
+        <span class="node">In Progress</span><span class="arr">&rarr;</span>
+        <span class="node">Resolved</span><span class="arr">&rarr;</span>
+        <span class="node">Closed</span>
+    </div>
+    <div class="callout"><b>Reopening:</b> a reply from the requester always reopens a Resolved ticket. A Closed ticket is reopened only inside a configured reopen window; after that a new ticket is created and linked to the original. The two extra statuses, <b>Waiting for User</b> and <b>Waiting for Vendor</b>, complete the six.</div>
+    <p>An asset follows the device it represents.</p>
+    <div class="flow" role="img" aria-label="Device enrolled, asset created, device changed, asset updated, device removed, asset marked Disposed">
+        <span class="node">Device enrolled</span><span class="arr">&rarr;</span>
+        <span class="node">Asset created</span><span class="arr">&rarr;</span>
+        <span class="node">Device changed</span><span class="arr">&rarr;</span>
+        <span class="node">Asset updated</span><span class="arr">&rarr;</span>
+        <span class="node">Device removed</span><span class="arr">&rarr;</span>
+        <span class="node end">Disposed (record kept)</span>
+    </div>
+</section>
+
+<section id="modules">
+    <h2>Key modules</h2>
+    <div class="grid">
+
+        <div class="card"><div class="tagline-row"><span class="chip">Asset Management</span></div><h3>Add and edit assets</h3>
+            <p>Create an asset from the Actions panel and edit it from the Assets list. Only <b>Title</b> is mandatory. Manager, Legal Entity, Department and Cost Center fill in by themselves from the Assigned User, about one to two minutes after Save.</p></div>
+
+        <div class="card"><div class="tagline-row"><span class="chip">Asset Management</span></div><h3>Intune sync</h3>
+            <p>A scheduled, one-way sync from Microsoft Intune. New devices become assets, changed devices update their asset, and removed devices are marked <b>Disposed</b>. A device that is enrolled again gets a new record.</p></div>
+
+        <div class="card"><div class="tagline-row"><span class="chip">Asset Management</span></div><h3>Document set and term</h3>
+            <p>Every new asset automatically gets its own document set for invoices, certificates and warranty files, and a matching term in the Term Store named after the asset.</p></div>
+
+        <div class="card"><div class="tagline-row"><span class="chip">Asset Management</span></div><h3>Field Priority</h3>
+            <p>Priority 1 fields are always visible. Priority 2 fields, mostly technical device details such as CPU, RAM and operating system, appear only once enabled. Both customer variants share the same setting.</p></div>
+
+        <div class="card"><div class="tagline-row"><span class="chip green">Support Ticket</span></div><h3>Automatic ticket creation</h3>
+            <p>An email to a shared support mailbox creates the ticket: subject becomes the title, body becomes the description, status starts as New. An unknown sender still gets a ticket. Several mailboxes can be configured, and the same email never creates a duplicate.</p></div>
+
+        <div class="card"><div class="tagline-row"><span class="chip green">Support Ticket</span></div><h3>Mail filtering and attachments</h3>
+            <p>Auto-replies, bulk and mailing-list mail, and mail sent from the mailbox to itself are discarded. Attachments go to the ticket's document set, which exists from the moment the ticket is created.</p></div>
+
+        <div class="card"><div class="tagline-row"><span class="chip green">Support Ticket</span></div><h3>Ticket form</h3>
+            <p>Only <b>Title</b>, <b>Requested By</b> and <b>Support Mailbox</b> are mandatory, and Title is disabled so no ticket can be created by hand. The <b>Internal Assets</b> field shows the requester's own assets by default, with a toggle to show all.</p></div>
+
+        <div class="card"><div class="tagline-row"><span class="chip green">Support Ticket</span></div><h3>Public Comments and two-way email</h3>
+            <p>A threaded conversation, newest first, five comments per page. Agents reply from a rich-text editor and the requester receives it by email. Replies by email are added as comments, keeping only the new text, and <b>View Original</b> shows the full message.</p></div>
+
+        <div class="card"><div class="tagline-row"><span class="chip green">Support Ticket</span></div><h3>Notifications</h3>
+            <p>Branded emails for Ticket Created, Ticket Assigned, Status Changed, Resolved and Waiting for User, each with a fixed To and CC. Changing the status to New sends nothing, and nobody is emailed about their own change.</p></div>
+
+        <div class="card"><div class="tagline-row"><span class="chip">Tasks</span></div><h3>Tasks from a ticket</h3>
+            <p>A shared task engine reused from another bs one product. An agent adds a task from the ticket's right panel and it opens already linked to that ticket. Progress is set from the status, for example In Progress is 50 and Completed is 100.</p></div>
+
+        <div class="card"><div class="tagline-row"><span class="chip">Admin</span></div><h3>Term sets</h3>
+            <p>Dropdown values such as Ticket Status, Ticket Type, Bucket, Lifecycle and License Type are kept as term sets in the SharePoint Term Store, so an admin can add or update them in one place.</p></div>
+
+        <div class="card"><div class="tagline-row"><span class="chip red">Customer variant</span></div><h3>Product Areas and Products</h3>
+            <p>Two extra classification fields on the ticket form. They are shown for Generic and hidden for one named customer, the only confirmed difference so far.</p></div>
+
+    </div>
+</section>
+
+<section id="variants">
+    <h2>People and customer variants</h2>
+    <div class="two">
+        <div class="card"><h3>Who uses it</h3>
+            <p><b>Requesters</b> send the email that creates a ticket and receive notifications and replies. <b>IT agents</b> triage, work and resolve tickets and reply to the requester. <b>IT teams</b> keep the asset register up to date.</p></div>
+        <div class="card"><h3>Customer variants</h3>
+            <p>The <b>Generic</b> (default) behaviour is documented once. One named customer has all three modules available with the same behaviour, apart from the hidden Product Areas and Products fields.</p></div>
+    </div>
+</section>
+
+<section id="qa">
+    <h2>QA scope</h2>
+    <div class="table-wrap">
+        <table>
+            <tr><th style="width:30%">Area</th><th>What is covered</th></tr>
+            <tr><td>Manual testing</td><td>More than 200 manual test cases written from Azure DevOps features, stories and bugs. They cover the ticket form and right panel, German labels, email-to-ticket creation, Public Comments and reply threading, reopen logic, notifications and the Tasks link.</td></tr>
+            <tr><td>Test management</td><td>Test cases are created directly in Azure DevOps and linked to the feature or story they check. A recommended regression list covers the core email-to-ticket path, field mapping, duplicate handling, attachments and the Tasks link.</td></tr>
+            <tr><td>Knowledge base</td><td>A structured QA knowledge base with one page per module and per customer, used with Claude for test generation, documentation and product Q&amp;A.</td></tr>
+        </table>
+    </div>
+</section>
+
+<section id="tbc">
+    <h2>To be confirmed</h2>
+    <div class="callout warn"><b>To be confirmed:</b> the formal roles and permissions model for both modules; whether the Info Topics and Info Channels fields are driven by term sets; whether a few strings still shown in English under the German interface, and one line in a German notification email, are intentional or translation gaps; the smoke test scope and the scope of Asset Management test coverage; the general (non-priority) configuration model; and whether automation or CI/CD testing is in place, which is currently only listed as planned.</div>
+</section>
+
+<footer>
+    <p>&copy; 2026 Dharmesh Katariya | QA Portfolio &nbsp;|&nbsp; <a href="../index.html" style="color:#fff">Back to portfolio</a></p>
+</footer>
+
+</body>
+</html>
