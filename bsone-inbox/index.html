@@ -48,6 +48,7 @@
         <li><a href="#orders">Customer orders</a></li>
         <li><a href="#invoices">Supplier invoices</a></li>
         <li><a href="#approval">Invoice approval</a></li>
+        <li><a href="#qa">QA scope</a></li>
         <li><a href="#tbc">To be confirmed</a></li>
     </ul>
 </nav>
@@ -185,9 +186,24 @@
     </div>
 </section>
 
+<section id="qa">
+    <h2>QA scope</h2>
+    <div class="table-wrap">
+        <table>
+            <tr><th style="width:30%">Area</th><th>What is covered</th></tr>
+            <tr><td>Manual testing</td><td>Manual testing of the features described in the user guideline: sorting of customer and supplier emails, order and invoice entries, PDF data extraction, assignment of customers and suppliers, the New Orders and New Invoices pages with the PDF viewer, the order and invoice views, and the invoice approval process.</td></tr>
+            <tr><td>Test case management</td><td>Test cases are created and maintained for the features of the product.</td></tr>
+            <tr><td>Bug lifecycle</td><td>Defects are handled through their whole lifecycle: reported, followed up with the development team, retested after the fix and closed.</td></tr>
+            <tr><td>Communication with stakeholders</td><td>Testing progress, defects and risks are communicated to the stakeholders.</td></tr>
+            <tr><td>Test management</td><td>Testing is planned and tracked per feature area, so each part of the product can be tested and re-tested on its own.</td></tr>
+            <tr><td>Documentation</td><td>The user guideline for bs one: Inbox is the functional reference for the features and their expected behaviour.</td></tr>
+        </table>
+    </div>
+</section>
+
 <section id="tbc">
     <h2>To be confirmed</h2>
-    <div class="callout warn"><b>To be confirmed:</b> the QA scope for this product (manual testing, test management, documentation, automation); how the email receiving and the PDF data extraction are tested; whether any customer variants exist; and what happens when an invoice is rejected, since the user guideline describes approval but not the rejection path.</div>
+    <div class="callout warn"><b>To be confirmed:</b> how the email receiving and the PDF data extraction are tested; whether any automation or CI/CD testing is in place; whether any customer variants exist; and what happens when an invoice is rejected, since the user guideline describes approval but not the rejection path.</div>
 </section>
 
 <footer>
